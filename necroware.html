@@ -448,7 +448,7 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <div class="canvas-block">
         <span class="canvas-num">04 / Progression</span>
         <h4>Progression &amp; Goals</h4>
-        <p>Advance through 60 main missions and 18 side missions; restore biochip integrity, recover memory fragments, build Lazarus trust, and unlock the final choice. Goals are external (stop the Warp, find Sera) and internal (decide how much of Voss to keep).</p>
+        <p>Advance through 60 main missions and 18 side missions; restore biochip integrity, recover memory fragments, build Lazarus trust, grow a PoE-style skill tree, level gear by use, raise player level only through reputation, and unlock the final choice. Goals are external (stop the Warp, find Sera) and internal (decide how much of Voss to keep).</p>
       </div>
       <div class="canvas-block">
         <span class="canvas-num">05 / Mechanics</span>
@@ -643,7 +643,7 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
     <p>Memory is the real currency. Dives reveal lore, mission context, and character truth, but they can corrupt the memory or strengthen Voss. The player chooses what to know. Knowing can solve a mission; it can also make a later choice harder.</p>
 
     <h3>Progression Feel &amp; Platform Notes</h3>
-    <p>Progression is access and identity, not a damage treadmill. PC-first controls include full remapping, hold/toggle options, subtitles, colorblind modes, and content warnings. Console ports follow after the vertical slice, with performance and input targets set before porting begins.</p>
+    <p>Progression is access and identity, not a damage treadmill. Player Level is reputation-derived, gear Attunement is use-derived, and the skill tree is built through limited skill points. PC-first controls include full remapping, hold/toggle options, subtitles, colorblind modes, and content warnings. Console ports follow after the vertical slice, with performance and input targets set before porting begins.</p>
   </div>
 
   <div class="section">
@@ -726,7 +726,8 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
         <tr><td>Warp Passage</td><td>Reality as a hostile terrain</td><td>Move, jump, phase, anchor</td><td>Read distortion, use anchors</td><td>Displacement, damage, fall</td><td>The Warp is a character, not a corridor</td></tr>
         <tr><td>Hellspawn Conversion</td><td>Infection as social horror</td><td>Attack, isolate, burn, revive</td><td>Ranged/area damage, barriers</td><td>Conversion spreads; ally infected</td><td>The dead want in; the living must choose</td></tr>
         <tr><td>Smasher Hunt</td><td>Being hunted by your own future</td><td>Flee, hide, fight, bait</td><td>Environment, allies, routes</td><td>Caught → mission fail/capture</td><td>Smasher is Hayden, and the hunter is hunted</td></tr>
-        <tr><td>Push-Forward Combat</td><td>Momentum through pressure</td><td>Advance, breach, flank, overwatch, retreat</td><td>Gear, cover, ambush, chokepoints</td><td>Pinned out of options; losing the route</td><td>Doom-like aggression grounded in the Warp</td></tr>
+        <tr><td>Push-Forward Combat</td><td>Momentum through pressure</td><td>Advance, breach, flank, overwatch, retreat</td><td>Gear, cover, ambush, chokepoints</td><td>Pinned out of options; losing the route</td><td>Doom-like aggression grounded in the Warp</td></tr>
+        <tr><td>Skill Tree &amp; Gear Attunement</td><td>Build identity through choices and use</td><td>Spend points, equip, use gear, modify it</td><td>Limited points, reputation gates, attunement costs</td><td>Wasted tree investment; over-invested gear; missing reputation</td><td>The player's build and identity grow with play</td></tr>
         <tr><td>Corporate Hack</td><td>The corporation as a system</td><td>Hack, loop, disable, infiltrate</td><td>Alerts, patrols, counter-hacks</td><td>Alarm, lockdown, bounty</td><td>ArkMind is watching, and it knows you</td></tr>
         <tr><td>Fixer Economy</td><td>Morality as a balance sheet</td><td>Bargain, borrow, betray, repay</td><td>Track debts, allies, alternatives</td><td>Debt collection, mission compromise</td><td>Every favor has a ledger and a price</td></tr>
         <tr><td>Cynchure / Soul Killer</td><td>Power that consumes the user</td><td>Charge, aim, release, survive</td><td>Shields, interruptions, allies</td><td>Corruption or loss of control</td><td>The weapon is a choice about what you sacrifice</td></tr>
@@ -852,7 +853,8 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       </div>
     </div>
 
-    <h3>Progression Spine</h3>
+    
+<h3>Progression Spine</h3>
     <ol class="framework">
       <li><strong>Survival</strong> — learn resurrection, chip integrity, and the cost of coming back.</li>
       <li><strong>Identity</strong> — recover Voss's memories and decide how much of him to keep.</li>
@@ -861,12 +863,52 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <li><strong>Choice</strong> — decide what the Warp costs and what the player becomes.</li>
     </ol>
 
+    <h3>Skill System — PoE-Style Tree, Use-Leveled Gear, Reputation Player Level</h3>
+    <p>Necroware uses a Path of Exile-style passive skill tree as the player's build identity, with a separate use-based gear system and a reputation-gated player level. The tree is not a generic XP bar: skill points unlock passive nodes, active/utility options, and gear recipes that change how a mission is approached. Gear has its own Attunement track that rises by using it — combat, hacking, travel, repair, and missions — so a player can make a piece of equipment better simply by doing things with it. Player Level is different: it only increases through reputation milestones. Reputation is a separate player-level track built from faction standing, Lazarus trust, community work, and stories; it is not identical to any single faction's opinion. Kills, mission count, and generic XP do not raise Player Level.</p>
+
+    <h3>Three Progression Layers</h3>
+    <table class="doc-table">
+      <thead><tr><th>Layer</th><th>What Improves</th><th>How It Increases</th><th>What It Unlocks</th></tr></thead>
+      <tbody>
+        <tr><td>Player Level</td><td>The player's overall tier and access</td><td>Only reputation milestones across factions, communities, and allies</td><td>Skill points, access to higher-tier gear blueprints/recipes, and preparation for harder missions; not a hard gate on story</td></tr>
+        <tr><td>Skill Tree</td><td>Passive capabilities, active/utility options, and gear recipes</td><td>Spend skill points earned at reputation thresholds; nodes are build-defining</td><td>New verbs, passive bonuses, crafting/modifying recipes, and attunement methods</td></tr>
+        <tr><td>Gear Attunement</td><td>Individual gear/equipment</td><td>Use the gear in play — combat, hacking, travel, repair, missions</td><td>Minor caps/quality, new functions, and build-defining mods; not a flat damage treadmill</td></tr>
+      </tbody>
+    </table>
+
+    <h4>How the progression loop works</h4>
+    <ol class="framework">
+      <li><strong>Reputation first</strong> — do missions, favors, rescues, and stories that raise reputation with factions, communities, and allies.</li>
+      <li><strong>Player Level and skill points</strong> — reputation milestones increase Player Level and grant skill points. Kills and mission counts do not.</li>
+      <li><strong>Shape the build</strong> — spend skill points on passive nodes, active/utility options, and gear recipes that change how you fight, hack, move, or talk.</li>
+      <li><strong>Make and modify gear</strong> — use tree recipes to craft or modify equipment; gear is earned or found, not bought for power.</li>
+      <li><strong>Use it to level it</strong> — equip the gear and use it in play; Attunement rises and unlocks new functions, minor caps, and build-defining mods.</li>
+      <li><strong>Repeat with purpose</strong> — new capabilities open routes, combat options, and reputation opportunities; the loop compounds without a generic XP treadmill.</li>
+    </ol>
+
+    <h4>Design rules</h4>
+    <ul class="plain-list">
+      <li>Player Level never increases from kills, XP, mission count, or loot. Only reputation milestones do.</li>
+      <li>Gear Attunement never requires Player Level. A low-tier weapon or tool can be leveled by using it; the tree and reputation decide what else you can access.</li>
+      <li>Skill points are limited and nodes are build-defining. The tree is a choice, not a checklist of +1 stats.</li>
+      <li>Gear leveling changes capability, route options, and how a fight is approached — not just health/damage numbers. No generic looter-shooter stats.</li>
+      <li>No paid skill points, gear tiers, attunement, or reputation shortcuts. Purchases are cosmetic only and never affect combat or story outcomes.</li>
+      <li>Reputation can be earned through play; there are no purchasable reputation boosts. This keeps the free-to-play/fair live-service rules intact.</li>
+    </ul>
+
+    <h3>What Does Level Up</h3>
+    <ul class="plain-list">
+      <li><strong>Player Level</strong> — only through reputation milestones.</li>
+      <li><strong>Skill Tree</strong> — through skill points earned at reputation thresholds; nodes unlock capabilities, options, and gear recipes.</li>
+      <li><strong>Gear Attunement</strong> — through using the gear in play; it unlocks new functions and minor caps, not a flat damage treadmill.</li>
+    </ul>
+
     <h3>What Does Not Level Up</h3>
     <ul class="plain-list">
       <li>No generic XP bar or damage-reduction treadmill.</li>
       <li>No "more of the same" upgrades; new capabilities change how a mission is approached.</li>
-      <li>No paid advantage. Cosmetic or convenience purchases, if any, never affect combat or story outcomes.
-      <li>No paid gear, weapon tiers, or biochip mods; equipment is earned through play, and purchases are cosmetic only.</li></li>
+      <li>No paid advantage. Cosmetic or convenience purchases, if any, never affect combat or story outcomes.</li>
+      <li>No paid gear, weapon tiers, or biochip mods; equipment is earned through play, and purchases are cosmetic only.</li>
       <li>No cash for power, energy, or required content; purchases cannot skip a mission, upgrade a combat stat, or change a story outcome.</li>
     </ul>
   </div>
