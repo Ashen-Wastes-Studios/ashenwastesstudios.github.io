@@ -386,7 +386,7 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
   <div class="breadcrumb"><a href="index.html">Home</a> / Games / Necroware</div>
   <h1>Necroware.</h1>
   <p>Two hundred years of corporate greed broke reality. Now a father and daughter fight to close the wound — through a world of flooded cities, child soldiers, and the screaming dead who beg for help they'll never get.</p>
-  <span class="status-badge">In Development</span>
+  <span class="status-badge">Free-to-Play</span>
 </header>
 
 <section class="container">
@@ -398,16 +398,17 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
     <a href="#design-overview" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Design Overview</a>
     <a href="#gameplay-concepts" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Gameplay Concepts</a>
     <a href="#mechanic-concepts" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Mechanic Concepts</a>
-    <a href="#gameplay" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Gameplay — The Player Experience</a>
+    <a href="necroware-chronicle.html#gameplay" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Gameplay — The Player Experience</a>
     <a href="#mission-concepts" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Mission Concepts</a>
     <a href="#progression" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Progression &amp; Goals</a>
+    <a href="#live-service" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Live Service &amp; Monetization</a>
   </nav>
 </div>
 
 <div style="margin-left: 200px;">
 
   <div class="section" id="design-overview">
-    <div class="doc-kicker">Game Design Document · Version 1.0 · In Development</div>
+    <div class="doc-kicker">Game Design Document · Version 1.1 · Free-to-Play · In Development</div>
 
     <div class="doc-meta">
       <div><span>Genre</span><strong>Narrative action RPG / immersive sim</strong></div>
@@ -415,11 +416,12 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <div><span>Target length</span><strong>12–18 hours first play</strong></div>
       <div><span>Platforms</span><strong>PC first (Steam), console later</strong></div>
       <div><span>Tone</span><strong>Mature · body horror, corporate violence</strong></div>
-      <div><span>Status</span><strong>Vertical slice in development</strong></div>
+      <div><span>Business Model</span><strong>Free-to-play + fair live service</strong></div>
+      <div><span>Monetization</span><strong>Cosmetics, expansions, optional support</strong></div>
     </div>
 
     <h2 id="design-overview-h">Design Overview</h2>
-    <p class="doc-deck">Necroware is a linear narrative action RPG about a criminal who dies seventeen times and comes back each time with a dead man's memories. The design promise is simple: one body, two minds, and a resurrection that always costs you something. Everything below — the canvas, the systems, the mission framework — exists to protect that promise.</p>
+    <p class="doc-deck">Necroware is a linear narrative action RPG about a criminal who dies seventeen times and comes back each time with a dead man's memories. The design promise is simple: one body, two minds, and a resurrection that always costs you something. Everything below — the canvas, the systems, the mission framework, and the live-service rules — exists to protect that promise. The game is free to play, and the story is never paywalled.</p>
 
     <div class="canvas-head">
       <h3>Game Concept Canvas</h3>
@@ -461,17 +463,17 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <div class="canvas-block">
         <span class="canvas-num">07 / Platforms</span>
         <h4>Platforms &amp; Distribution</h4>
-        <p>PC first on Steam with mouse/keyboard and controller support. Console ports after the vertical slice. No mobile. Distribution through Steam, Epic, and console storefronts, plus a demo, patch notes, and a developer archive.</p>
+        <p>Free to play on PC (Steam/Epic) and console. Mouse/keyboard and controller support. No mobile at launch. Distribution through free-to-play storefronts, a demo, patch notes, and a developer archive. Access is never tied to a purchase.</p>
       </div>
       <div class="canvas-block">
         <span class="canvas-num">08 / Community</span>
         <h4>Community &amp; Engagement</h4>
-        <p>Discord community, developer diaries, playtests, lore Q&amp;As, and mission-design posts. Encourage theorycrafting around the biochip and the Schedule. Campaign-forward, not live-ops: no daily login treadmill, no exploitative seasonal model.</p>
+        <p>Discord community, developer diaries, playtests, lore Q&amp;As, mission-design posts, and a player council. Transparent live ops: published content cadence, patch notes, feedback loops, and fair-access rules. Encourage theorycrafting around the biochip and the Schedule. No daily login treadmill, no FOMO pressure, and no paid access to core content.</p>
       </div>
       <div class="canvas-block">
         <span class="canvas-num">09 / Monetization</span>
         <h4>Monetization</h4>
-        <p>Premium single purchase (e.g. $29.99), optional expansion DLC, and a cosmetic-only post-launch bundle. No loot boxes, energy timers, ads, or selling stories/saves. Revenue must never shape narrative choices.</p>
+        <p>Free to play. The full campaign, all 60 main missions, 18 side missions, and every core system are free. Revenue comes from cosmetics, optional story expansions, and support bundles. No loot boxes, energy timers, ads, pay-to-win, or selling stories/saves. Same content and power curve for every player; purchases are cosmetic or convenience-only and never affect combat or story outcomes.</p>
       </div>
     </div>
 
@@ -482,7 +484,8 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
           <li>People: 8–12 core contributors across narrative, systems, art, audio, and QA.</li>
           <li>Engine: in-house Wasteland-derived renderer, or a proven commercial engine if budget demands it.</li>
           <li>Tools: dialogue, save/load, telemetry, animation, and a local build pipeline.</li>
-          <li>Budget: funded development run; target 18–24 months to a polished vertical slice.</li>
+          <li>Budget: funded development plus live-ops runway; target 18–24 months to a polished vertical slice and a sustainable content cadence.</li>
+          <li>Live ops: community manager, monetization/legal review, customer support, and telemetry/ethics review.</li>
         </ul>
       </div>
       <div class="support-card">
@@ -492,6 +495,7 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
           <li>Platform holders: Steam, Epic, PlayStation, Xbox.</li>
           <li>Middleware: dialogue, physics, telemetry, crash reporting.</li>
           <li>Freelancers: voice cast, composer, localization, motion capture.</li>
+          <li>Payment, privacy, and compliance vendors for fair billing, refunds, and data protection.</li>
         </ul>
       </div>
       <div class="support-card">
@@ -501,6 +505,8 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
           <li>Risk: scope creep across 60 missions; lock the mission framework early.</li>
           <li>Risk: biochip memory system must stay readable; test comprehension before content scale.</li>
           <li>Risk: tonal balance between horror, action, and family drama.</li>
+          <li>Costs: live ops — moderation, customer support, telemetry, servers, and payment/refund processing.</li>
+          <li>Risk: live-ops scope creep and monetization pressure; publish a fairness charter and freeze economy changes after launch.</li>
         </ul>
       </div>
     </div>
@@ -515,11 +521,12 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <a href="#gameplay-concepts">01 Gameplay &amp; Mechanics</a>
       <a href="#mission-concepts">02 Mission Concepts</a>
       <a href="#progression">03 Progression</a>
-      <a href="necroware-chronicle.html">04 The Chronicle</a>
+      <a href="#live-service">04 Live Service &amp; Monetization</a>
+      <a href="necroware-chronicle.html">05 The Chronicle</a>
     </div>
 
     <h3>How to read this document</h3>
-    <p>This page is the design document: canvas, systems, mission framework, and progression. The full lore and campaign live on the <a href="necroware-chronicle.html">Chronicle</a>. Read the canvas first, then the systems, then the mission framework. Every mission concept should answer three questions: what does the player do, what does it cost, and what changes?</p>
+    <p>This page is the design document: canvas, systems, mission framework, and progression. The full lore and campaign live on the <a href="necroware-chronicle.html">Chronicle</a>. Read the canvas first, then the systems, then the mission framework, then the live-service rules. Every mission concept should answer three questions: what does the player do, what does it cost, and what changes?</p>
 
     <div class="pillar-grid">
       <div class="pillar">
@@ -700,7 +707,8 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
     <h3>What We Are Not Building</h3>
     <ul class="not-list">
       <li>No open-world bloat. The Ash District is dense, not endless.</li>
-      <li>No live-service loops, daily quests, or seasonal battle passes.</li>
+      <li>No extractive live-service loops: no daily login treadmill, no energy gates, no loot boxes, and no FOMO-driven seasonal pressure.</li>
+      <li>No pay-to-win, no cash-for-content gates, and no advertising in the game.</li>
       <li>No generic looter-shooter stats. Upgrades change capability and cost, not just numbers.</li>
       <li>No binary morality meter. Choices have consequences, not alignment points.</li>
       <li>No procedural mission filler. Hand-built missions only; procedural systems support them.</li>
@@ -829,9 +837,87 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <li>No generic XP bar or damage-reduction treadmill.</li>
       <li>No "more of the same" upgrades; new capabilities change how a mission is approached.</li>
       <li>No paid advantage. Cosmetic or convenience purchases, if any, never affect combat or story outcomes.</li>
+      <li>No cash for power, energy, or required content; purchases cannot skip a mission, upgrade a combat stat, or change a story outcome.</li>
     </ul>
   </div>
 
+
+
+  <div class="section">
+    <h2 id="live-service">Live Service &amp; Monetization</h2>
+    <p class="doc-deck">Necroware is free to play and designed to be fair to play. The game is the product; monetization is a thin, transparent layer on top. No player should need to pay to experience the story, and no player should be able to buy an advantage over another.</p>
+
+    <h3>The Model</h3>
+    <div class="mech-grid">
+      <div class="mech-card">
+        <span class="mech-tag">Free</span>
+        <h4>Free Core Game</h4>
+        <p>The full campaign, all 60 main missions, 18 side missions, and every core system are available without payment. No story, mission, or character is locked behind a purchase.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">Cosmetic</span>
+        <h4>Cosmetic Revenue</h4>
+        <p>Skins, insignia, voice lines, emotes, and profile customization. These change appearance and expression, not stats, health, damage, or mission outcomes.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">Expansion</span>
+        <h4>Optional Expansions</h4>
+        <p>Paid story expansions add new campaigns and characters. They are optional, clearly priced, and never required for the base game or its ending.</p>
+      </div>
+      <div class="mech-card">
+        <span class="mech-tag">Support</span>
+        <h4>Optional Support</h4>
+        <p>A direct-support bundle funds continued development. It includes cosmetic items and credits; it grants no mechanical advantage.</p>
+      </div>
+    </div>
+
+    <h3>Fair Play Guardrails</h3>
+    <ul class="plain-list">
+      <li>No pay-to-win: no purchase improves combat performance, mission success, or encounter difficulty.</li>
+      <li>No energy, stamina, or cooldown gates that restrict core play.</li>
+      <li>No loot boxes, gacha, randomized paid rewards, or paid randomness.</li>
+      <li>No advertising, forced promotions, or monetization inside narrative moments.</li>
+      <li>No selling stories, saves, characters, or access to the base campaign.</li>
+      <li>Same content cadence and power curve for free and paying players.</li>
+      <li>Transparent pricing, a clear refund policy, and plain-language consent for every purchase.</li>
+      <li>Data minimization, privacy by default, and no sale of player data.</li>
+    </ul>
+
+    <h3>Live Ops Cadence</h3>
+    <table class="doc-table">
+      <thead><tr><th>Cadence</th><th>What ships</th><th>Fairness check</th></tr></thead>
+      <tbody>
+        <tr><td>Weekly</td><td>Bug fixes, balance corrections, community feedback response</td><td>No new monetization; no mechanical advantage</td></tr>
+        <tr><td>Biweekly</td><td>Cosmetics, events, quality-of-life, lore drops</td><td>Free players receive equivalent story/event access</td></tr>
+        <tr><td>Monthly</td><td>New content, mission updates, developer diary</td><td>All core content free; expansions clearly optional</td></tr>
+        <tr><td>Seasonal</td><td>Expanded story or cosmetic season</td><td>No FOMO lockout; season content returns or remains accessible</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Revenue Streams</h3>
+    <table class="doc-table">
+      <thead><tr><th>Stream</th><th>What the player gets</th><th>What it never includes</th></tr></thead>
+      <tbody>
+        <tr><td>Cosmetic items</td><td>Appearance, voice, emotes, profile customization</td><td>Stats, power, energy, or story access</td></tr>
+        <tr><td>Story expansion</td><td>New optional campaign, characters, and locations</td><td>Requirement for the base game or final choice</td></tr>
+        <tr><td>Support bundle</td><td>Cosmetic items, credits, early access to cosmetic previews</td><td>Mechanical advantage or priority queue</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What We Will Never Do</h3>
+    <ul class="not-list">
+      <li>Sell power, energy, or access to free content.</li>
+      <li>Use dark patterns, fake scarcity, or pressured timers.</li>
+      <li>Put loot boxes or paid randomness behind narrative rewards.</li>
+      <li>Make a paid purchase necessary to finish the game.</li>
+      <li>Change the economy or power curve in a way that disadvantages existing players.</li>
+    </ul>
+
+    <div class="canvas-guidance">
+      <strong>Fair live service is a constraint, not a marketing line.</strong>
+      <span>If a monetization choice would change a mission, a combat outcome, or what a free player can experience, it does not ship.</span>
+    </div>
+  </div>
 
     <div class="chronicle-callout">
       <div>
