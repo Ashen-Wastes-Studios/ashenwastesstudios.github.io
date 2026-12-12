@@ -473,7 +473,7 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <div class="canvas-block">
         <span class="canvas-num">09 / Monetization</span>
         <h4>Monetization</h4>
-        <p>Free to play. The full campaign, all 60 main missions, 18 side missions, and every core system are free. Revenue comes from cosmetics, optional story expansions, and support bundles. No loot boxes, energy timers, ads, pay-to-win, or selling stories/saves. Same content and power curve for every player; purchases are cosmetic or convenience-only and never affect combat or story outcomes.</p>
+        <p>Free to play. The full campaign, all 60 main missions, 18 side missions, and every core system are free. Revenue comes from cosmetics, optional story expansions, and support bundles. Every in-app purchase has a free gameplay path and a pre-purchase disclosure of exactly what is being bought. No 50/50 odds, gacha, hidden probabilities, or extra strings attached. No loot boxes, energy timers, ads, pay-to-win, or selling stories/saves. Same content and power curve for every player; purchases are cosmetic or convenience-only and never affect combat or story outcomes.</p>
       </div>
     </div>
 
@@ -869,6 +869,11 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
         <h4>Optional Support</h4>
         <p>A direct-support bundle funds continued development. It includes cosmetic items and credits; it grants no mechanical advantage.</p>
       </div>
+      <div class="mech-card">
+        <span class="mech-tag">Disclosure</span>
+        <h4>Know What You Pay For</h4>
+        <p>Every in-app purchase shows its exact name, price, contents, and free gameplay path before confirmation. No surprises, no hidden conditions, and no required follow-up buys.</p>
+      </div>
     </div>
 
     <h3>Fair Play Guardrails</h3>
@@ -880,7 +885,11 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <li>No selling stories, saves, characters, or access to the base campaign.</li>
       <li>Same content cadence and power curve for free and paying players.</li>
       <li>Transparent pricing, a clear refund policy, and plain-language consent for every purchase.</li>
-      <li>Data minimization, privacy by default, and no sale of player data.</li>
+      <li>Data minimization, privacy by default, and no sale of player data.</li>
+      <li>Every in-app purchase has a free, equivalent gameplay path; if it cannot be earned through play, it does not ship as an IAP.</li>
+      <li>Every purchase shows the exact item, price, platform, contents, and gameplay path before confirmation.</li>
+      <li>No 50/50 odds, gacha, randomized paid rewards, or hidden probabilities.</li>
+      <li>No extra strings: no required follow-up purchase, time limit, ad view, data condition, or gameplay restriction.</li>
     </ul>
 
     <h3>Live Ops Cadence</h3>
@@ -894,15 +903,40 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       </tbody>
     </table>
 
+    
     <h3>Revenue Streams</h3>
     <table class="doc-table">
-      <thead><tr><th>Stream</th><th>What the player gets</th><th>What it never includes</th></tr></thead>
+      <thead><tr><th>Stream</th><th>What the player gets</th><th>Free gameplay path</th><th>What it never includes</th></tr></thead>
       <tbody>
-        <tr><td>Cosmetic items</td><td>Appearance, voice, emotes, profile customization</td><td>Stats, power, energy, or story access</td></tr>
-        <tr><td>Story expansion</td><td>New optional campaign, characters, and locations</td><td>Requirement for the base game or final choice</td></tr>
-        <tr><td>Support bundle</td><td>Cosmetic items, credits, early access to cosmetic previews</td><td>Mechanical advantage or priority queue</td></tr>
+        <tr><td>Cosmetic items</td><td>Appearance, voice, emotes, profile customization</td><td>The same item is earnable through named challenges, mission milestones, achievements, or the free season track</td><td>Stats, power, energy, story access, or a required purchase</td></tr>
+        <tr><td>Story expansion</td><td>New optional campaign, characters, and locations</td><td>Optional; the base game and final choice are complete without it</td><td>Requirement for the base game or final choice</td></tr>
+        <tr><td>Support bundle</td><td>Cosmetic items, credits, early access to cosmetic previews</td><td>The same cosmetics are earnable through play; the purchase is optional support</td><td>Mechanical advantage, priority queue, or a required follow-up purchase</td></tr>
       </tbody>
     </table>
+
+    <h3>In-App Purchases</h3>
+    <p class="doc-deck">Every in-app purchase is a specific, named item with a free gameplay path. If an item cannot be earned through play, it does not ship as an IAP.</p>
+    <table class="doc-table">
+      <thead><tr><th>IAP item</th><th>What you are paying for</th><th>How to get it via gameplay</th><th>What you never get / disclosure</th></tr></thead>
+      <tbody>
+        <tr><td>Skin / outfit</td><td>A specific cosmetic, one-time price</td><td>Earn the same skin through a named challenge, mission milestone, or free season track</td><td>No stats, power, energy, or story access; exact item and price shown before purchase</td></tr>
+        <tr><td>Emblem / badge</td><td>A specific cosmetic badge, one-time price</td><td>Earn it through achievements, command rank, or gameplay challenges</td><td>No mechanical advantage; exact item and price shown before purchase</td></tr>
+        <tr><td>Voice line</td><td>A specific voice line, one-time price</td><td>Unlock it through a side mission, character interaction, or achievement</td><td>No mechanical advantage; exact item and price shown before purchase</td></tr>
+        <tr><td>Emote</td><td>A specific emote, one-time price</td><td>Earn it through a gameplay challenge or exploration milestone</td><td>No mechanical advantage; exact item and price shown before purchase</td></tr>
+        <tr><td>Profile theme</td><td>A specific profile customization, one-time price</td><td>Earn it through milestones, collection progress, or a free event</td><td>No mechanical advantage; exact item and price shown before purchase</td></tr>
+        <tr><td>Support bundle</td><td>Optional support funding plus a cosmetic set</td><td>The same cosmetics are earnable through play; the purchase is support, not a gate</td><td>No mechanical advantage, priority queue, or required follow-up purchase; exact contents shown before payment</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Pre-purchase disclosure and no extra strings</h4>
+    <ul class="plain-list">
+      <li>The purchase screen shows the item name, exact price, platform, one-time or subscription status, contents, and the free gameplay path before confirmation.</li>
+      <li>No 50/50 odds, gacha, randomized paid rewards, or hidden probabilities. Every paid item is fixed, named contents.</li>
+      <li>Any randomized reward in the game must be free, with published odds, and never sold.</li>
+      <li>No extra strings attached: no required follow-up purchase, time limit, ad view, data condition, or gameplay restriction to use a purchased item.</li>
+      <li>No purchased item is exclusive. Every item has a free, equivalent route through play.</li>
+      <li>Story expansions are separate optional products, not IAP gates. The base campaign and final choice are complete without them.</li>
+    </ul>
 
     <h3>What We Will Never Do</h3>
     <ul class="not-list">
@@ -910,12 +944,15 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <li>Use dark patterns, fake scarcity, or pressured timers.</li>
       <li>Put loot boxes or paid randomness behind narrative rewards.</li>
       <li>Make a paid purchase necessary to finish the game.</li>
-      <li>Change the economy or power curve in a way that disadvantages existing players.</li>
+      <li>Change the economy or power curve in a way that disadvantages existing players.</li>
+      <li>Use 50/50 odds, gacha, or any randomized paid reward.</li>
+      <li>Hide what a purchase includes, or add conditions after the fact.</li>
+      <li>Require another purchase, an ad view, or a data consent to use a bought item.</li>
     </ul>
 
     <div class="canvas-guidance">
       <strong>Fair live service is a constraint, not a marketing line.</strong>
-      <span>If a monetization choice would change a mission, a combat outcome, or what a free player can experience, it does not ship.</span>
+      <span>If a monetization choice would change a mission, a combat outcome, what a free player can experience, or hide what the player is buying, it does not ship.</span>
     </div>
   </div>
 
