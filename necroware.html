@@ -453,7 +453,7 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <div class="canvas-block">
         <span class="canvas-num">05 / Mechanics</span>
         <h4>Mechanics &amp; Systems</h4>
-        <p>Biochip resurrection and memory bleed, Warp traversal, Hellspawn conversion, Smasher pursuit, corporate hacking/surveillance, fixer debts, Lazarus squad support, and the Cynchure/Soul Killer endgame. Each system creates a distinct risk and a distinct story beat.</p>
+        <p>Biochip resurrection and memory bleed, Warp traversal, Hellspawn conversion, Smasher pursuit, corporate hacking/surveillance, fixer debts, Lazarus squad support, gear-driven push-forward combat, and the Cynchure/Soul Killer endgame. Each system creates a distinct risk and a distinct story beat.</p>
       </div>
       <div class="canvas-block">
         <span class="canvas-num">06 / World</span>
@@ -602,10 +602,38 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       </div>
     </div>
 
-    <h3>Combat &amp; Cover</h3>
-    <p>Combat is legible and intense, not arena-spammy. Enemies telegraph, flanks matter, and the environment is a weapon. The biochip adds a pressure layer: taking too much damage degrades integrity, and a bad fight can end in a resurrection that costs a memory. Difficulty options separate aim/aim-assist, damage tolerance, and puzzle readability without removing the story.</p>
+    
+<h3>Push-Forward Combat &amp; Gear</h3>
+<p>Necroware should feel like Doom in its pressure: arenas, waves, chokepoints, and enemies that close in, with forward motion as a valid and often preferred answer. But it is not a generic arena shooter. The Ash District is dense, and cover still matters for ambush, breach, and retreat. The design twist is that gear and equipment are the combat progression spine: weapons, biochip mods, armor/prosthetics, tools, and squad gear unlock push-forward verbs and change how encounters are designed. Better equipment does not just add a damage number; it gives the player more ways to advance, breach, flank, overwatch, and convert a fight into momentum. The better the gear, the more the game actively promotes push-forward combat — richer aggressive encounters, more routes forward, and more rewards for moving at the enemy instead of hiding.</p>
 
-    <h3>Resurrection as the Central Loop</h3>
+<table class="doc-table">
+  <thead><tr><th>Gear Slot</th><th>Push-Forward Verb</th><th>Better Gear Unlocks</th><th>Earned Through</th></tr></thead>
+  <tbody>
+    <tr><td>Primary weapon</td><td>Breach, flush, close-quarters pressure</td><td>Better ammo/mods create sustained push, wider routes, and finishers that turn a corridor into a fight</td><td>Mission rewards, salvage/crafting, boss/Lazarus drops</td></tr>
+    <tr><td>Biochip mod</td><td>Momentum, integrity, rewind pressure</td><td>Better mods convert kills, deaths, and memories into movement, repair, or a temporary advance</td><td>Lazarus bay, memory dives, resurrection choices</td></tr>
+    <tr><td>Armor / prosthetic</td><td>Mobility, flank, route pressure</td><td>Better armor adds dash/phase/shortcut options that pull enemies into waves and open new paths</td><td>Missions, side rewards, faction/Lazarus commissions</td></tr>
+    <tr><td>Utility tool</td><td>Hack, interdict, turn the battlefield</td><td>Better tools open enemy systems, disable turrets/patrols, and create breaches that push the fight forward</td><td>Corporate hacking missions, security rewards</td></tr>
+    <tr><td>Squad gear</td><td>Lazarus pressure and backup</td><td>Better squad gear adds overwatch, support fire, or a temporary flank that changes the arena's shape</td><td>Ally/faction rewards, trust missions, endgame commissions</td></tr>
+  </tbody>
+</table>
+
+<h4>How better gear promotes push-forward combat</h4>
+<ul class="plain-list">
+  <li><strong>Unlocks forward verbs:</strong> better gear adds movement, breach, flank, overwatch, and interdiction options that require or reward moving toward the enemy.</li>
+  <li><strong>Changes encounter design:</strong> as equipment improves, the game opens arenas, adds wave pressure, and routes objectives deeper, creating more fights that want you to advance.</li>
+  <li><strong>Raises the payoff for aggression:</strong> pushes, assists, and momentum convert into gear, memory, repair, or squad support — so advancing is a resource strategy, not just a damage race.</li>
+  <li><strong>Lowers the cost of pushing:</strong> better gear reduces retreat/repair friction, which lets the game escalate pressure without making the player feel forced into a dead end.</li>
+  <li><strong>Not a generic stat stick:</strong> upgrades change capability, route options, and how a fight is approached, not just health/damage numbers.</li>
+</ul>
+
+<div class="canvas-guidance">
+  <strong>Doom pressure, gear-led.</strong>
+  <span>The fantasy is momentum: fight through, don't hide forever. The reason you can afford to push is your equipment — and the game should keep handing you fights that reward that choice.</span>
+</div>
+
+<p>Gear is earned through play: mission rewards, salvage and crafting, Lazarus/ally rewards, memory dives, and side missions. Purchases are cosmetic only and never grant combat power, gear tiers, or push-forward advantages. The Ash District remains dense, not endless; push-forward combat is arena and route pressure inside that space, not open-world bloat.</p>
+
+<h3>Resurrection as the Central Loop</h3>
     <p>Death is not a fail state; it is a transaction. You wake in a Lazarus bay, the chip has rewritten part of you, and the game presents a choice: accept the correction (lose a memory, gain a voice), resist it (take a lasting penalty), or spend a resource to stabilize (cost resources or faction standing). The player should always feel that survival is a decision, not an autocomplete.</p>
 
     <h3>Exploration &amp; the Warp</h3>
@@ -697,7 +725,8 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
         <tr><td>Memory Dive</td><td>The past as a place you can enter</td><td>Enter, observe, interact, exit</td><td>Dive limits, consent, stabilization</td><td>Memory corrupted; clue lost</td><td>Lore and character truth, at a cost</td></tr>
         <tr><td>Warp Passage</td><td>Reality as a hostile terrain</td><td>Move, jump, phase, anchor</td><td>Read distortion, use anchors</td><td>Displacement, damage, fall</td><td>The Warp is a character, not a corridor</td></tr>
         <tr><td>Hellspawn Conversion</td><td>Infection as social horror</td><td>Attack, isolate, burn, revive</td><td>Ranged/area damage, barriers</td><td>Conversion spreads; ally infected</td><td>The dead want in; the living must choose</td></tr>
-        <tr><td>Smasher Hunt</td><td>Being hunted by your own future</td><td>Flee, hide, fight, bait</td><td>Environment, allies, routes</td><td>Caught → mission fail/capture</td><td>Smasher is Hayden, and the hunter is hunted</td></tr>
+        <tr><td>Smasher Hunt</td><td>Being hunted by your own future</td><td>Flee, hide, fight, bait</td><td>Environment, allies, routes</td><td>Caught → mission fail/capture</td><td>Smasher is Hayden, and the hunter is hunted</td></tr>
+        <tr><td>Push-Forward Combat</td><td>Momentum through pressure</td><td>Advance, breach, flank, overwatch, retreat</td><td>Gear, cover, ambush, chokepoints</td><td>Pinned out of options; losing the route</td><td>Doom-like aggression grounded in the Warp</td></tr>
         <tr><td>Corporate Hack</td><td>The corporation as a system</td><td>Hack, loop, disable, infiltrate</td><td>Alerts, patrols, counter-hacks</td><td>Alarm, lockdown, bounty</td><td>ArkMind is watching, and it knows you</td></tr>
         <tr><td>Fixer Economy</td><td>Morality as a balance sheet</td><td>Bargain, borrow, betray, repay</td><td>Track debts, allies, alternatives</td><td>Debt collection, mission compromise</td><td>Every favor has a ledger and a price</td></tr>
         <tr><td>Cynchure / Soul Killer</td><td>Power that consumes the user</td><td>Charge, aim, release, survive</td><td>Shields, interruptions, allies</td><td>Corruption or loss of control</td><td>The weapon is a choice about what you sacrifice</td></tr>
@@ -709,7 +738,7 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <li>No open-world bloat. The Ash District is dense, not endless.</li>
       <li>No extractive live-service loops: no daily login treadmill, no energy gates, no loot boxes, and no FOMO-driven seasonal pressure.</li>
       <li>No pay-to-win, no cash-for-content gates, and no advertising in the game.</li>
-      <li>No generic looter-shooter stats. Upgrades change capability and cost, not just numbers.</li>
+      <li>No generic looter-shooter stats. Gear changes capability, route options, and push-forward verbs, not just numbers.</li>
       <li>No binary morality meter. Choices have consequences, not alignment points.</li>
       <li>No procedural mission filler. Hand-built missions only; procedural systems support them.</li>
     </ul>
@@ -836,7 +865,8 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
     <ul class="plain-list">
       <li>No generic XP bar or damage-reduction treadmill.</li>
       <li>No "more of the same" upgrades; new capabilities change how a mission is approached.</li>
-      <li>No paid advantage. Cosmetic or convenience purchases, if any, never affect combat or story outcomes.</li>
+      <li>No paid advantage. Cosmetic or convenience purchases, if any, never affect combat or story outcomes.
+      <li>No paid gear, weapon tiers, or biochip mods; equipment is earned through play, and purchases are cosmetic only.</li></li>
       <li>No cash for power, energy, or required content; purchases cannot skip a mission, upgrade a combat stat, or change a story outcome.</li>
     </ul>
   </div>
