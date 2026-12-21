@@ -421,22 +421,22 @@ nav { position: relative; z-index: 10;
   color: var(--ink);
 }
 </style>
+<link rel="stylesheet" href="css/studio.css">
 </head>
 <body data-bg="wave">
 
-<nav>
+<nav class="studio-nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <div class="logo">Ashen Wastes Studios</div>
+    <a class="logo" href="index.html">Ashen Wastes Studios</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="ai.html">AI</a></li>
-      <li><a href="gaming-technology.html">Gaming Technology</a></li>
-      <li><a href="wasteland-engine-docs.html">Engine Docs</a></li>
       <li><a href="games.html">Games</a></li>
       <li><a href="necroware.html">Necroware</a></li>
-      <li><a href="donor-assistance.html">Donor Assistance</a></li>
-      <li><a href="https://discord.gg/WBmspPQenP" target="_blank" rel="noopener">Discord</a></li>
-      <li><a href="philosophy.html">Philosophy</a></li>
+      <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+      <li><a href="wasteland-engine-docs.html">Engine docs</a></li>
+      <li><a href="ai.html">AI research</a></li>
+      <li><a href="philosophy.html" class="active" aria-current="page">Philosophy</a></li>
+      <li><a href="donor-assistance.html">Donor assistance</a></li>
     </ul>
   </div>
 </nav>
@@ -479,10 +479,10 @@ nav { position: relative; z-index: 10;
   </div>
 </section>
 
-<footer>
+<footer class="studio-footer">
   <div class="container footer-inner">
-    <span>&copy; 2026 Ashen Wastes Studios. All rights reserved.</span>
-    <span>Unauthorized copying or redistribution prohibited.</span>
+    <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
+    <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
   </div>
 </footer>
 

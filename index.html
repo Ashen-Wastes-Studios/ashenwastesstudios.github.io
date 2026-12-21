@@ -380,62 +380,62 @@ nav { position: relative; z-index: 10;
   color: var(--ink);
 }
 </style>
+<link rel="stylesheet" href="css/studio.css">
 </head>
 <body data-bg="particles">
 
-<nav>
+<nav class="studio-nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <div class="logo">Ashen Wastes Studios</div>
+    <a class="logo" href="index.html">Ashen Wastes Studios</a>
     <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="ai.html">AI</a></li>
-      <li><a href="gaming-technology.html">Gaming Technology</a></li>
-      <li><a href="wasteland-engine-docs.html">Engine Docs</a></li>
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="games.html">Games</a></li>
       <li><a href="necroware.html">Necroware</a></li>
-      <li><a href="donor-assistance.html">Donor Assistance</a></li>
-      <li><a href="https://discord.gg/WBmspPQenP" target="_blank" rel="noopener">Discord</a></li>
+      <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+      <li><a href="wasteland-engine-docs.html">Engine docs</a></li>
+      <li><a href="ai.html">AI research</a></li>
       <li><a href="philosophy.html">Philosophy</a></li>
+      <li><a href="donor-assistance.html">Donor assistance</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero container">
-  <h1>We build games. We forge intelligence.</h1>
-  <p>Ashen Wastes Studios is a game development studio and technology research company. We create original interactive experiences and push the boundaries of real-time AI systems.</p>
+  <h1>Games and the tools we build them with</h1>
+    <p>We’re Ashen Wastes Studios. We’re building Necroware, a cyberpunk game about a father and daughter, and Wasteland, the engine behind it.</p>
   <div class="hero-cta">
-    <a href="games.html" class="btn btn-primary">Explore our work</a>
-    <a href="ai.html" class="btn btn-ghost">Research &rarr;</a>
+    <a href="games.html" class="btn btn-primary">See our games</a>
+    <a href="gaming-technology.html" class="btn btn-ghost">Meet the engine &rarr;</a>
   </div>
 </header>
 
 <section>
   <div class="container">
-    <div class="section-label">What we do</div>
-    <h2>Two disciplines, one obsession: building worlds worth being in.</h2>
+    <h2>What we’re working on</h2>
     <div class="work-grid">
       <div class="work-card">
         <h3>Games</h3>
-        <p>Original titles built on our own engine technology. From rendering to narrative systems, we craft every layer in-house.</p>
+        <p>Read the design documents for Necroware, our cyberpunk RPG in development, and Hundredfold, our open-world MMORPG concept.</p>
         <a href="games.html">See our games &rarr;</a>
       </div>
       <div class="work-card">
         <h3>AI Research</h3>
-        <p>Applied machine learning for interactive systems — real-time inference, NPC intelligence, procedural generation, and creative tools.</p>
+        <p>We’re exploring ways to use machine learning for NPC behavior, procedural generation, and creative tools.</p>
         <a href="ai.html">Research overview &rarr;</a>
       </div>
       <div class="work-card">
         <h3>Gaming Technology</h3>
-        <p>Wasteland Engine and Nova Renderer — Vulkan-first, AI-powered ray tracing, cross-platform. The foundation beneath every title we ship.</p>
+        <p>Wasteland is our game engine. Nova is the renderer we build alongside it.</p>
         <a href="gaming-technology.html">Engine &amp; renderer &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
+<footer class="studio-footer">
   <div class="container footer-inner">
     <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
+    <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
   </div>
 </footer>
 

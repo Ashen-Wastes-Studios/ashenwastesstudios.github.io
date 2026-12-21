@@ -521,23 +521,24 @@
       }
     }
     </style>
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/document-toc.css">
 </head>
 
 <body data-bg="wireframe">
 
-  <nav>
+  <nav class="studio-nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <div class="logo">Ashen Wastes Studios</div>
+      <a class="logo" href="index.html">Ashen Wastes Studios</a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="ai.html">AI</a></li>
-        <li><a href="gaming-technology.html">Gaming Technology</a></li>
-        <li><a href="wasteland-engine-docs.html" class="active">Engine Docs</a></li>
         <li><a href="games.html">Games</a></li>
         <li><a href="necroware.html">Necroware</a></li>
-        <li><a href="donor-assistance.html">Donor Assistance</a></li>
-        <li><a href="https://discord.gg/WBmspPQenP" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+        <li><a href="wasteland-engine-docs.html" class="active" aria-current="page">Engine docs</a></li>
+        <li><a href="ai.html">AI research</a></li>
         <li><a href="philosophy.html">Philosophy</a></li>
+        <li><a href="donor-assistance.html">Donor assistance</a></li>
       </ul>
     </div>
   </nav>
@@ -545,35 +546,32 @@
   <header class="page-header container">
     <div class="breadcrumb"><a href="index.html">Home</a> / <a href="gaming-technology.html">Gaming Technology</a> /
       Wasteland Engine Documentation</div>
-    <h1>Wasteland Engine.</h1>
-    <p>Complete engine documentation — architecture, systems, and APIs.</p>
+    <h1>Wasteland Engine documentation</h1>
+        <p>Read about the engine architecture, browse its systems, or look up an API.</p>
   </header>
 
   <section class="container">
-<div class="docs-layout">
-<aside class="sidebar">
-  <h3>Contents</h3>
-  <ul>
+<div class="document-layout">
+<aside class="document-toc" aria-labelledby="contents-title">
+  <h3 id="contents-title">Table of Contents</h3>
 
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#core">Core Systems</a></li>
-        <li><a href="#scene">Scene System</a></li>
-        <li><a href="#rendering">Rendering</a></li>
-        <li><a href="#nova">Nova Ray Tracer</a></li>
-        <li><a href="#post">Post-Processing</a></li>
-        <li><a href="#resources">Rendering Resources</a></li>
-        <li><a href="#physics">Physics</a></li>
-        <li><a href="#audio">Audio</a></li>
-        <li><a href="#terrain">Terrain Streaming</a></li>
-        <li><a href="#scripting">Scripting</a></li>
-        <li><a href="#editor">DemonCore Editor</a></li>
-        <li><a href="#volumetrics">Volumetrics &amp; Water</a></li>
-        <li><a href="#profiling">Profiling</a></li>
-        <li><a href="#building">Building</a></li>
-        <li><a href="#premake">Build Configuration</a></li>
-        <li><a href="#structure">Project Structure</a></li>
-      
-  </ul>
+  <a href="#overview">Overview</a>
+  <a href="#core">Core Systems</a>
+  <a href="#scene">Scene System</a>
+  <a href="#rendering">Rendering</a>
+  <a href="#nova">Nova Ray Tracer</a>
+  <a href="#post">Post-Processing</a>
+  <a href="#resources">Rendering Resources</a>
+  <a href="#physics">Physics</a>
+  <a href="#audio">Audio</a>
+  <a href="#terrain">Terrain Streaming</a>
+  <a href="#scripting">Scripting</a>
+  <a href="#editor">DemonCore Editor</a>
+  <a href="#volumetrics">Volumetrics &amp; Water</a>
+  <a href="#profiling">Profiling</a>
+  <a href="#building">Building</a>
+  <a href="#premake">Build Configuration</a>
+  <a href="#structure">Project Structure</a>
 </aside>
 <div class="docs-content">
 
@@ -2016,11 +2014,12 @@ WL_AUTO_SWITCH_TO2_FRAME=60</code></pre>
 </div>
 </section>
 
-  <footer>
+  <footer class="studio-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
-      <span><a href="https://github.com/Ashen-Wastes-Studios/Wasteland-Engine" style="color: var(--accent);"
-          target="_blank" rel="noopener">GitHub Repository</a></span>
+      <a href="https://github.com/Ashen-Wastes-Studios/Wasteland-Engine" style="color: var(--accent);"
+            target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
     </div>
   </footer>
 

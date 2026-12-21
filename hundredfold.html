@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Design document for Hundredfold, a $19.99 open-world MMORPG with 100 planned floors, challenging bosses, and a living NPC simulation.">
+  <title>Hundredfold — Game Design Document | Ashen Wastes Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+:root {
+  --bg: transparent;
+  --surface: transparent;
+  --surface-2: transparent;
+  --ink: #e0e0e8;
+  --ink-muted: #6a6a80;
+  --accent: #dc143c;
+  --accent-dim: #a01030;
+  --border: #2a2a40;
+  --glow: 0 0 10px rgba(220, 20, 60, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    linear-gradient(rgba(220, 20, 60, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 20, 60, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: transparent;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--accent);
+  box-shadow: 0 0 20px rgba(220, 20, 60, 0.15), 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 10px rgba(220, 20, 60, 0.6), 0 0 20px rgba(220, 20, 60, 0.3);
+}
+
+.nav-links { display: flex; gap: 1.5rem; list-style: none; font-size: 0.9rem; font-weight: 500; flex-wrap: wrap; }
+
+.nav-links a {
+  color: var(--ink-muted);
+  transition: color 0.2s;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 5px var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+.nav-links a:hover { text-shadow: 0 0 8px rgba(220, 20, 60, 0.6); }
+.nav-links a.active { color: var(--accent) !important; text-shadow: 0 0 8px rgba(220, 20, 60, 0.5); }
+
+.page-header {
+  padding: 8rem 0 3rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+  background: var(--bg);
+  position: relative;
+  z-index: 1;
+}
+
+.breadcrumb { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1.5rem; }
+.breadcrumb a { color: var(--accent); }
+
+.page-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  text-shadow: 0 0 10px rgba(220, 20, 60, 0.4);
+  margin-bottom: 1rem;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+  max-width: 50ch;
+}
+
+h1, h2, h3 { text-shadow: 0 0 10px rgba(220, 20, 60, 0.4); }
+a:hover { text-shadow: 0 0 8px rgba(220, 20, 60, 0.6); }
+
+.section {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  padding: 1.5rem;
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.section p {
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+  max-width: 65ch;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.theme-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 1.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.theme-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.theme-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.theme-card p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+#toc-sidebar nav a:hover {
+  color: var(--ink);
+  border-left-color: var(--accent);
+}
+
+#toc-sidebar nav a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+::selection { background: rgba(220, 20, 60, 0.3); color: var(--ink); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .nav-links { gap: 0.75rem; font-size: 0.8rem; }
+}
+
+/* ===== Game Design Document ===== */
+.doc-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 1rem; }
+.doc-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 0 0 2rem; }
+.doc-meta > div { background: rgba(10, 10, 15, 0.9); padding: 0.9rem 1rem; }
+.doc-meta span { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); margin-bottom: 0.35rem; }
+.doc-meta strong { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+.doc-deck { font-size: 1.02rem !important; color: var(--ink) !important; max-width: 75ch !important; }
+.canvas-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin: 1.75rem 0 1rem; }
+.canvas-head h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; font-weight: 400; margin: 0; }
+.canvas-head p { margin: 0; max-width: 45ch; font-size: 0.88rem; color: var(--ink-muted); }
+.canvas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.canvas-block { background: rgba(10, 10, 15, 0.92); padding: 1.1rem 1.15rem; min-height: 155px; }
+.canvas-block .canvas-num { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+.canvas-block h4 { font-family: 'DM Serif Display', serif; font-size: 1.05rem; font-weight: 400; margin: 0 0 0.5rem; color: var(--ink); }
+.canvas-block p { font-size: 0.8rem; color: var(--ink-muted); margin: 0; line-height: 1.5; }
+.canvas-block.loop { background: rgba(220, 20, 60, 0.1); box-shadow: inset 0 0 0 1px var(--accent); }
+.canvas-loop { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); line-height: 1.7; margin: 0.7rem 0 0; }
+.canvas-support { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 1px; }
+.support-card { background: rgba(10, 10, 15, 0.92); padding: 1.1rem 1.15rem; }
+.support-card h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 0.6rem; font-weight: 600; }
+.support-card p, .support-card li { font-size: 0.8rem; color: var(--ink-muted); margin: 0 0 0.45rem; line-height: 1.5; }
+.support-card ul { padding-left: 1rem; margin: 0; }
+.support-card li { margin-bottom: 0.35rem; }
+.canvas-guidance { margin-top: 1rem; border-left: 3px solid var(--accent); padding: 0.9rem 1rem; background: rgba(220, 20, 60, 0.05); font-size: 0.9rem; color: var(--ink); }
+.canvas-guidance strong { color: var(--accent); }
+.canvas-guidance span { display: block; margin-top: 0.4rem; font-size: 0.8rem; color: var(--ink-muted); }
+.doc-map { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
+.doc-map a { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); border: 1px solid var(--border); padding: 0.45rem 0.7rem; transition: color 0.2s, border-color 0.2s; }
+.doc-map a:hover { color: var(--accent); border-color: var(--accent); }
+.pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.pillar { border: 1px solid var(--border); padding: 1.1rem; background: rgba(10, 10, 15, 0.6); }
+.pillar .pillar-num { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--accent); }
+.pillar h4 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-weight: 400; margin: 0.4rem 0 0.5rem; color: var(--ink); }
+.pillar p { font-size: 0.84rem; color: var(--ink-muted); margin: 0; }
+.mech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.mech-card { border: 1px solid var(--border); padding: 1.1rem 1.15rem; background: rgba(10, 10, 15, 0.6); }
+.mech-card h4 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; font-weight: 400; margin: 0.35rem 0 0.5rem; color: var(--ink); }
+.mech-card > p { font-size: 0.84rem; color: var(--ink-muted); margin: 0 0 0.7rem; }
+.mech-row { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); margin-top: 0.55rem; padding-top: 0.55rem; font-size: 0.76rem; }
+.mech-row .k { color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.62rem; flex: 0 0 auto; }
+.mech-row .v { color: var(--ink); text-align: right; }
+table.doc-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.8rem; }
+table.doc-table th { text-align: left; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); border-bottom: 1px solid var(--accent); padding: 0.6rem 0.6rem 0.6rem 0; font-weight: 600; }
+table.doc-table td { border-bottom: 1px solid var(--border); padding: 0.7rem 0.6rem 0.7rem 0; vertical-align: top; color: var(--ink-muted); }
+table.doc-table td:first-child { color: var(--ink); }
+table.doc-table tr:hover td { background: rgba(220, 20, 60, 0.03); }
+.framework { counter-reset: beat; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.framework li { counter-increment: beat; position: relative; padding: 0.7rem 0 0.7rem 2.5rem; border-bottom: 1px solid var(--border); font-size: 0.88rem; color: var(--ink-muted); }
+.framework li::before { content: "0" counter(beat); position: absolute; left: 0; top: 0.7rem; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); }
+.framework strong { color: var(--ink); }
+.framework.small li { font-size: 0.84rem; padding: 0.55rem 0 0.55rem 2.2rem; }
+.framework.small li::before { top: 0.55rem; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.two-col h4 { font-family: 'DM Serif Display', serif; font-size: 1.15rem; font-weight: 400; margin: 0 0 0.6rem; color: var(--ink); }
+.two-col p, .two-col li { font-size: 0.86rem; color: var(--ink-muted); }
+.two-col ul { padding-left: 1rem; margin: 0 0 1rem; }
+.plain-list { padding-left: 1rem; margin: 0 0 1rem; }
+.plain-list li { margin-bottom: 0.4rem; }
+.not-list { padding-left: 1rem; margin: 0 0 1rem; }
+.not-list li { margin-bottom: 0.4rem; color: var(--ink-muted); }
+.loop-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.loop-strip span { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); border: 1px solid var(--accent); padding: 0.4rem 0.6rem; }
+.loop-strip span + span::before { content: "→"; color: var(--ink-muted); margin-right: 0.5rem; }
+[id] { scroll-margin-top: 90px; }
+@media (max-width: 768px) {
+  .canvas-grid { grid-template-columns: 1fr; }
+  .canvas-block { min-height: 0; }
+  .doc-meta { grid-template-columns: 1fr 1fr; }
+  .mech-row { flex-direction: column; gap: 0.25rem; }
+  .mech-row .v { text-align: left; }
+}
+.chronicle-callout { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 0; padding: 1.1rem 1.25rem; border: 1px solid var(--accent); background: rgba(220, 20, 60, 0.06); }
+.chronicle-callout h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; font-weight: 400; margin: 0 0 0.35rem; }
+.chronicle-callout p { margin: 0; font-size: 0.85rem; color: var(--ink-muted); max-width: 60ch; }
+.chronicle-callout a { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); border: 1px solid var(--accent); padding: 0.6rem 0.8rem; white-space: nowrap; }
+@media (max-width: 768px) { .chronicle-callout { align-items: flex-start; } .chronicle-callout a { width: 100%; text-align: center; } }
+
+/* Responsive design-document sidebar */
+.docs-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.toc { position: sticky; top: 80px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 20px 15px; background: rgba(10, 10, 15, 0.95); border-right: 1px solid var(--accent); z-index: 2; }
+.toc h3 { color: var(--accent); font-size: 14px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+.toc a { display: flex; align-items: center; min-height: 44px; padding-left: 8px; border-left: 2px solid transparent; font-size: 12px; color: var(--ink-muted); }
+.toc a:hover, .toc a:focus-visible { color: var(--ink); border-left-color: var(--accent); }
+.doc-meta dt { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); margin-bottom: 0.35rem; }
+.doc-meta dd { margin: 0; font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+.doc-table { overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+  .docs-layout { grid-template-columns: minmax(0, 1fr); }
+  .studio-nav .nav-inner, .studio-nav .nav-links { min-width: 0; width: 100%; }
+  .studio-nav .nav-links { flex-wrap: wrap; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toc { position: static; max-height: none; }
+  .page-header { padding-top: 14rem; }
+  .section[id] { scroll-margin-top: 13rem; }
+  table.doc-table { table-layout: fixed; }
+}
+@media (max-width: 400px) {
+  .doc-meta, .canvas-support, .pillar-grid { grid-template-columns: minmax(0, 1fr); }
+  .section { padding-inline: 0.5rem; }
+}
+</style>
+  <link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/document-toc.css">
+</head>
+<body data-bg="particles">
+  <nav class="studio-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">Ashen Wastes Studios</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html" class="active" aria-current="location">Games</a></li>
+        <li><a href="necroware.html">Necroware</a></li>
+        <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+        <li><a href="wasteland-engine-docs.html">Engine docs</a></li>
+        <li><a href="ai.html">AI research</a></li>
+        <li><a href="philosophy.html">Philosophy</a></li>
+        <li><a href="donor-assistance.html">Donor assistance</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="games.html">Games</a> / Hundredfold</div>
+    <h1>Hundredfold</h1>
+    <p>A shared open-world MMORPG built around 100 planned floors, each with a tough boss. It is also a technology test for large open-world environments populated by close-to-lifelike NPCs.</p>
+    <span class="status-badge">Design concept · Working title · $19.99 buy-to-play live service</span>
+  </header>
+
+  <div class="container document-layout">
+    <aside class="document-toc" aria-labelledby="contents-title">
+      <h3 id="contents-title">Table of Contents</h3>
+      <a href="#design-overview">Design Overview</a>
+      <a href="#gameplay-concepts">Gameplay Concepts</a>
+      <a href="#mechanic-concepts">Mechanic Concepts</a>
+      <a href="#mission-concepts">Mission Concepts</a>
+      <a href="#progression">Progression &amp; Goals</a>
+      <a href="#live-service">Live Service &amp; Monetization</a>
+    </aside>
+
+    <main>
+      <section class="section" id="design-overview">
+        <div class="doc-kicker">Game Design Document · Concept Draft</div>
+        <dl class="doc-meta">
+          <div><dt>Genre</dt><dd>Open-world MMORPG</dd></div>
+          <div><dt>Structure</dt><dd>100 planned floors, one tough boss per floor</dd></div>
+          <div><dt>Multiplayer</dt><dd>Shared world, parties, and guilds</dd></div>
+          <div><dt>Research goal</dt><dd>Large environments and close-to-lifelike NPCs</dd></div>
+          <div><dt>Business model</dt><dd>$19.99 one-time base game purchase</dd></div>
+          <div><dt>Live updates</dt><dd>New floor unlocks and quests included</dd></div>
+        </dl>
+        <h2>Design Overview</h2>
+        <p class="doc-deck">A floor is an explorable region, not just a dungeon corridor. Players cross wilderness, trade in settlements, take quests from residents, and prepare together for the boss guarding the way up. The full climb spans 100 floors; not all floors will be available at launch.</p>
+
+        <div class="canvas-head"><h3>Game Concept Canvas</h3></div>
+        <div class="canvas-grid">
+          <div class="canvas-block"><span class="canvas-num">01 / Players</span><h4>Target Players</h4><p>Explorers, questers, and groups that enjoy learning demanding boss encounters. Solo players can explore and prepare before finding a party for group fights.</p></div>
+          <div class="canvas-block"><span class="canvas-num">02 / Fantasy</span><h4>Core Fantasy / Value Proposition</h4><p>Reach a new frontier with other players and get to know the people who live there. When the party beats the floor boss, the climb continues into a new region.</p></div>
+          <div class="canvas-block loop"><span class="canvas-num">03 / Core Loop</span><h4>Core Gameplay Loop</h4><p>Explore → take quests → prepare with a party → defeat the floor boss → climb when the next floor is live. Revisit earlier regions for new quests and to help other groups clear bosses.</p></div>
+          <div class="canvas-block"><span class="canvas-num">04 / Progression</span><h4>Progression &amp; Goals</h4><p>Earn gear, skills, settlement reputation, and boss clears through play. The long-term goal is to reach and defeat the boss of Floor 100.</p></div>
+          <div class="canvas-block"><span class="canvas-num">05 / Systems</span><h4>Mechanics &amp; Systems</h4><p>Shared traversal, coordinated boss combat, party recovery, and NPC routines drive the experience. Readable cues give players a way to respond before a mistake becomes a wipe.</p></div>
+          <div class="canvas-block"><span class="canvas-num">06 / World</span><h4>World, Story &amp; Art Style</h4><p>Settlements and wild routes surround the gates between floors. Distinct landmarks help players navigate, while residents’ routines and relationships tell local stories.</p></div>
+          <div class="canvas-block"><span class="canvas-num">07 / Distribution</span><h4>Platforms &amp; Distribution</h4><p>The base game is a $19.99 one-time purchase with online multiplayer. Launch platforms, storefronts, and dates are not announced.</p></div>
+          <div class="canvas-block"><span class="canvas-num">08 / Community</span><h4>Community &amp; Engagement</h4><p>Parties and guilds give players ways to organize climbs and help newcomers. Patch notes will distinguish available floors and quests from planned content.</p></div>
+          <div class="canvas-block"><span class="canvas-num">09 / Monetization</span><h4>Monetization</h4><p>Buy the main game once; core floor and quest updates are included. Optional cosmetics and support bundles follow Necroware’s fair-play rules, with no paid power or paid randomness.</p></div>
+        </div>
+        <div class="canvas-support">
+          <div class="support-card"><h4>Key Resources &amp; Team</h4><p>World, encounter, NPC, and network development, plus QA, moderation, and live operations.</p></div>
+          <div class="support-card"><h4>Partners &amp; Tools</h4><p>World streaming, quest authoring, NPC simulation, and multiplayer load-testing tools. Hosting and storefront partners are undecided.</p></div>
+          <div class="support-card"><h4>Costs &amp; Risks</h4><p>Server load, NPC consistency, and making 100 bosses worth fighting. Validate one complete floor before committing to a release cadence.</p></div>
+        </div>
+        <div class="canvas-guidance"><strong>Start with the players, the fantasy, and the loop.</strong> The first playable floor should prove that exploring, questing, and taking on a boss together are each worth doing.</div>
+        <div class="doc-map">
+          <a href="#gameplay-concepts">01 Gameplay</a><a href="#mechanic-concepts">02 Mechanics</a><a href="#mission-concepts">03 Missions</a><a href="#progression">04 Progression</a><a href="#live-service">05 Live Service</a>
+        </div>
+        <div class="pillar-grid">
+          <div class="pillar"><h4>Explore a place, not a hallway</h4><p>Each floor gives players reasons to leave the main route before and after the boss.</p></div>
+          <div class="pillar"><h4>Win by learning the fight</h4><p>Bosses demand coordination and readable counterplay, not purchased power.</p></div>
+          <div class="pillar"><h4>People live here</h4><p>NPCs have routines and relationships that matter even when nobody is taking a quest from them.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="gameplay-concepts">
+        <h2>Gameplay Concepts</h2>
+        <h3>The Core Loop</h3>
+        <p>Scout routes, meet residents, and take quests in the shared world. Bring what you learn back to your party: a safer approach, a better loadout, or a clue about the boss. A failed expedition sends the group back to regroup; completed quests and earned progression stay intact.</p>
+        <h3>One Tough Boss on Every Floor</h3>
+        <p>Each of the 100 floors has a challenging boss encounter with its own mechanics. A boss might flood sections of the arena, forcing players to change position while teammates interrupt an attack. Telegraphs and recovery windows make the fight learnable. If the party wipes, the encounter resets so it can try a different approach.</p>
+      </section>
+
+      <section class="section" id="mechanic-concepts">
+        <h2>Mechanic Concepts</h2>
+        <h3>Technology Test — Large Worlds and Close-to-Lifelike NPCs</h3>
+        <p>Hundredfold is explicitly a test for large open-world environments with close-to-lifelike NPCs. Residents should follow schedules, react to nearby events, remember meaningful player interactions, and change behavior when circumstances change. For example, a merchant might move inland after a flood; a notice at the old stall tells players where to go instead of leaving a quest stranded.</p>
+        <p>The prototype will test streaming during continuous multiplayer traversal, server load when players gather, and whether NPC behavior remains consistent across clients and after a region unloads. These are development targets, not claims about a finished simulation.</p>
+        <h3>Mechanic Matrix</h3>
+        <table class="doc-table">
+          <thead><tr><th scope="col">Trigger</th><th scope="col">System Rule</th><th scope="col">Counterplay / Failure</th></tr></thead>
+          <tbody>
+            <tr><td>A party enters a boss arena</td><td>Boss phases change the use of space and party roles.</td><td>Read cues, reposition, and recover downed allies; a wipe resets the fight.</td></tr>
+            <tr><td>A resident changes location</td><td>Quest state persists as routines and world events change.</td><td>Follow local leads; critical turn-ins need a fallback if the original NPC is unavailable.</td></tr>
+            <tr><td>A party clears a floor boss</td><td>The clear is recorded separately from the next floor’s release status.</td><td>If the next floor is not live yet, the clear still counts when it opens.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="mission-concepts">
+        <h2>Mission Concepts</h2>
+        <h3>Quest Design Framework</h3>
+        <p>Settlement quests build relationships, exploration quests uncover routes and boss clues, and group quests put coordination under pressure. Each quest defines a clear objective, a point where the plan can change, and a consequence or retry path if it fails. Updates add new quests to existing floors as well as newly opened regions.</p>
+        <h3>Worked Example — The Last Ferry</h3>
+        <p><strong>Objective:</strong> Reopen a flooded crossing. <strong>Beats:</strong> Find the ferryman at his shelter, scout the submerged road, and take an alternate route to recover the mooring gear. <strong>Failure:</strong> If the escort is driven back, the ferry stays closed until a retry. <strong>Loop payoff:</strong> Reopening the crossing gives the party a shorter approach to the floor boss.</p>
+      </section>
+
+      <section class="section" id="progression">
+        <h2>Progression &amp; Goals</h2>
+        <p><strong>Session:</strong> Finish a quest, learn a route, or practice a boss phase. <strong>Floor:</strong> Earn equipment and reputation, then defeat the boss guarding the next ascent. <strong>Long term:</strong> Climb all 100 floors as updates open them and defeat the final boss.</p>
+        <p>Moving up requires both a recorded boss clear and an available next floor. Gear, skills, reputation, and access are earned through play. The store cannot sell a boss skip, a progression boost, or earlier access to a floor.</p>
+      </section>
+
+      <section class="section" id="live-service">
+        <h2>Live Service &amp; Monetization</h2>
+        <h3>The Model</h3>
+        <p><strong>$19.99 buys the main game once.</strong> Unlike free-to-play <a href="necroware.html#live-service">Necroware</a>, Hundredfold charges for the base game, with no required subscription. Live-service updates will unlock more of the 100 planned floors and add quests at no extra charge to owners. Launch floor count and update dates are not announced.</p>
+        <h3>Optional Purchases</h3>
+        <p>As with Necroware, the store sells fixed contents, and every in-game item it sells must also be earnable through play without an additional purchase. Any optional story expansion would be a separate product outside the core 100-floor climb and would not be required for its quests or ending.</p>
+        <table class="doc-table">
+          <thead><tr><th scope="col">Item</th><th scope="col">What You Pay For</th><th scope="col">Gameplay Path</th><th scope="col">Before You Buy</th></tr></thead>
+          <tbody>
+            <tr><td>Cosmetic outfit</td><td>One named outfit with no stats.</td><td>Earn the same outfit from a listed boss challenge.</td><td>Show the outfit, platform, exact one-time price, and challenge.</td></tr>
+            <tr><td>Support bundle</td><td>A fixed set of named emotes and profile cosmetics.</td><td>Earn every item through listed quest or achievement milestones.</td><td>Show each item, platform, exact one-time price, and its unlock path.</td></tr>
+          </tbody>
+        </table>
+        <p>No pay-to-win, loot boxes, gacha, paid randomness, ads, energy gates, or required follow-up purchases. Floor access and quest progression are never sold separately.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="studio-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
+      <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
+    </div>
+  </footer>
+  <script src="js/backgrounds.js"></script>
+  <script>initBackgrounds();</script>
+</body>
+</html>

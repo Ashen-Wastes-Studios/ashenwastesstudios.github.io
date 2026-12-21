@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter II — Necroware Chronicle — Ashen Wastes Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: transparent;
+  --surface: transparent;
+  --surface-2: transparent;
+  --ink: #e0e0e8;
+  --ink-muted: #6a6a80;
+  --accent: #dc143c;
+  --accent-dim: #a01030;
+  --accent-2: #ff6b35;
+  --accent-3: #ff4757;
+  --violet: #9b5cff;
+  --border: #2a2a40;
+  --glow: 0 0 10px rgba(220, 20, 60, 0.3);
+  --glow-strong: 0 0 20px rgba(220, 20, 60, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container { position: relative; z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: transparent;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--accent);
+  box-shadow: 0 0 20px rgba(220, 20, 60, 0.15), 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 10px rgba(220, 20, 60, 0.6), 0 0 20px rgba(220, 20, 60, 0.3);
+}
+
+.nav-links { display: flex; gap: 1.5rem; list-style: none; font-size: 0.9rem; font-weight: 500; flex-wrap: wrap; }
+
+.nav-links a {
+  color: var(--ink-muted);
+  transition: color 0.2s;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 5px var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+.nav-links a:hover { text-shadow: 0 0 8px rgba(220, 20, 60, 0.6); }
+.nav-links a.active { color: var(--accent) !important; text-shadow: 0 0 8px rgba(220, 20, 60, 0.5); }
+
+/* Header */
+.page-header {
+  padding: 10rem 0 3rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a { color: var(--accent); }
+
+.page-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.chapter-deck {
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+  max-width: 65ch;
+  margin-top: 1.25rem;
+  line-height: 1.7;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.45rem 0.7rem;
+  border-radius: 2px;
+}
+
+.chronicle-back { margin-top: 1.5rem; }
+.chronicle-back a {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.6rem 0.8rem;
+}
+
+/* Chapter */
+.chapter-meta {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+.manifesto-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.manifesto-section p {
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+  max-width: 65ch;
+  margin-bottom: 1.25rem;
+  line-height: 1.8;
+}
+
+.manifesto-section p:last-child { margin-bottom: 0; }
+
+.chapter-summary {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: rgba(220, 20, 60, 0.04);
+  padding: 1.5rem 1.75rem;
+  margin: 0 0 2.5rem;
+}
+
+.chapter-summary-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.chapter-summary h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.chapter-summary p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin: 0 0 0.9rem;
+  max-width: 70ch;
+}
+
+.chapter-summary p:last-child { margin-bottom: 0; }
+
+.gameplay-section {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-2);
+  background: rgba(255, 107, 53, 0.035);
+  padding: 1.5rem 1.75rem;
+  margin: 0 0 2.5rem;
+}
+
+.gameplay-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-2);
+  margin-bottom: 0.5rem;
+}
+
+.gameplay-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.gameplay-section p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin: 0 0 0.9rem;
+  max-width: 70ch;
+}
+
+.gameplay-section p:last-child { margin-bottom: 0; }
+
+.emperor-note {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-3);
+  background: rgba(255, 71, 87, 0.04);
+  padding: 1.5rem 1.75rem;
+  margin: 0 0 2.5rem;
+}
+
+.emperor-note-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-3);
+  margin-bottom: 0.5rem;
+}
+
+.emperor-note h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.emperor-note p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin: 0 0 0.9rem;
+  max-width: 70ch;
+}
+
+.emperor-note p:last-child { margin-bottom: 0; }
+
+.lore-section {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--violet);
+  background: rgba(155, 92, 255, 0.045);
+  padding: 1.5rem 1.75rem;
+  margin: 0 0 2.5rem;
+}
+
+.lore-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--violet);
+  margin-bottom: 0.5rem;
+}
+
+.lore-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.lore-section p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin: 0 0 0.9rem;
+  max-width: 70ch;
+}
+
+.lore-section p:last-child { margin-bottom: 0; }
+
+.epilogue-section {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-3);
+  background: rgba(255, 71, 87, 0.045);
+  padding: 1.5rem 1.75rem;
+  margin: 0 0 2.5rem;
+}
+
+.epilogue-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-3);
+  margin-bottom: 0.5rem;
+}
+
+.epilogue-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.epilogue-section p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin: 0 0 0.9rem;
+  max-width: 70ch;
+}
+
+.epilogue-section p:last-child { margin-bottom: 0; }
+
+.lead {
+  font-size: 1.25rem;
+  color: var(--ink);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+.continuity {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.continuity li {
+  position: relative;
+  padding: 0.85rem 0 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.continuity li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.35rem;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(220, 20, 60, 0.8);
+}
+
+.continuity strong { color: var(--ink); font-weight: 500; }
+
+.draft-note {
+  margin: 2rem 0 0;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--accent);
+  background: rgba(220, 20, 60, 0.06);
+}
+
+.draft-note h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.draft-note p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.chapter-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.chapter-index span {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.7rem;
+}
+
+.chapter-index span.current {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.chapter-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.chapter-strip a {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+.chapter-strip a:hover { color: var(--accent); border-color: var(--accent); }
+.chapter-strip a.current { color: var(--accent); border-color: var(--accent); }
+
+/* Chapter nav */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.chapter-nav a {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.2s;
+}
+
+.chapter-nav a:hover { color: var(--accent); }
+
+.chapter-nav .nav-empty {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  opacity: 0.6;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .nav-links { gap: 1rem; font-size: 0.85rem; }
+  .chapter-nav { align-items: flex-start; }
+}
+
+/* Cyberpunk body */
+body {
+  background: var(--bg);
+  background-image:
+    linear-gradient(rgba(220, 20, 60, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 20, 60, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+h1, h2, h3 {
+  text-shadow: 0 0 10px rgba(220, 20, 60, 0.4);
+}
+
+a:hover {
+  text-shadow: 0 0 8px rgba(220, 20, 60, 0.6);
+}
+
+::selection {
+  background: rgba(220, 20, 60, 0.3);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+</style>
+<link rel="stylesheet" href="js/chapter-switcher.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body class="chapter-page" data-bg="particles">
+
+<nav class="studio-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Ashen Wastes Studios</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="necroware.html" class="active" aria-current="location">Necroware</a></li>
+      <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+      <li><a href="wasteland-engine-docs.html">Engine docs</a></li>
+      <li><a href="ai.html">AI research</a></li>
+      <li><a href="philosophy.html">Philosophy</a></li>
+      <li><a href="donor-assistance.html">Donor assistance</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-header container">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Games / <a href="necroware.html">Necroware</a> / <a href="necroware-chronicle.html">Chronicle</a> / Chapter II</div>
+  <h1>Chapter II</h1>
+  <p class="chapter-deck">Chapter II is set two years into the player’s coma at Forward Operating Base Prometheus — a few years before he wakes. He is already The Emperor to the board’s survivors and the Empire, and The Sleeping God to the street. The main line follows the world around his sleep; a second playable storyline follows a young lady found in the ruins, raised by the military, searching for parents declared lost.</p>
+    <span class="status-badge">Working draft — 18-mission campaign drafted</span>
+  <div class="chronicle-back"><a href="necroware-chronicle.html">← Back to Chapter I</a></div>
+<nav class="chapter-strip" aria-label="Chapters">
+    <a href="necroware-chronicle.html">Chapter I</a>
+    <a href="necroware-chronicle-ch2.html" class="current">Chapter II</a>
+    <a href="necroware-chronicle-ch3.html">Chapter III</a>
+    <a href="necroware-chronicle-ch4.html">Chapter IV</a>
+    </nav>
+</header>
+
+<section class="container">
+  <div class="chapter-summary">
+    <div class="chapter-summary-label">Chapter I — Complete Summary</div>
+    <h2>Prelude to the Epilogue</h2>
+    <p>Chapter one begins with a nameless criminal who has just destroyed Ark Corp’s Data Center Omega — only to be caught, survive, and be implanted with the mind of Voss, the drummer who destroyed Neo-Kyoto fifty years ago. Sera activates him as a Lazarus soldier, and he spends thirty missions in the corporate wars fighting beside her, dying and coming back, while the biochip quietly overwrites him and the Volkov founder’s war with the board escalates through Smasher.</p>
+    <p>A hidden requirement ties Mission 30 to The Song From Beyond The Grave; completing it unlocks the final choice, which implants a copy of Song and leaves Voss’s psyche and the Cynchure too deep in the chip to remove. Ark Corp collapses into civil war and Elemental Corruption. The world goes underground, and Sera and the player fight thirty survival missions in a bunker before choosing to go through the Elemental Warp. The portals close, but the Warp stays open; they travel through it to the Source, fighting through the Hellspawn and the space between.</p>
+    <p>Between the main missions, ten side memories reveal Voss’s life — Sera’s birth, the Ark Corp offer that led to the nuke, his fifty years as a statue, his conversion and regret — while the Quiet Wars unfold as separate stories of belief, cults, prophets, leaks, and the Corpo Man’s hidden hand. Mission 27 triggers the Song story: she is alive in the ArkMind, hiding in the Ash District’s Crucible, and the player must rescue her and confront Maw.</p>
+    <p>The epilogue collapses at Forward Operating Base Prometheus, where the biochip holds Voss, Song’s copy, and the Soul Killer Song built to negotiate. Soul Killer replaces the chip and turns the player permanently immortal; Voss stays, Song’s copy stays, and the player wakes after three years to a new Empire of Humanity, an older Sera, and the words “I remember the schedule.” The war against the Warp is just beginning. Chapter II takes place two years into that sleep, before the wake. By then, Earth is covered by Terra — the city that spans the surface and descends to the core, named for its new overseers and originally planned by Song, stopping where the southern half’s radiation and corruption make habitation impossible.</p>
+  </div>
+
+    <div class="lore-section">
+    <div class="lore-label">Chapter II — Lore</div>
+    <h2>The Violet Reaper</h2>
+    <p>Terra is the city that covers Earth. It spans the planet’s surface and runs down to the core, a shell of habitability built around the living world and the machine depths beneath it. It stops where radiation and Element Zero corruption become too strong to survive: the entire southern half of the planet is outside Terra’s limits, a scarred frontier of ash, mutation, and things that used to be people. The city is named Terra for its new overseers — the board’s survivors and the council that took over after the corporate wars. Song originally planned it. The overseers built it.</p>
+    <p>Sera is commander of the military now — the daughter of the man in the coma, a Lazarus soldier who survived the corporate wars, the bunker, and the Warp, and the officer who turned the wreckage into a functioning force. She found the girl in the ruins during a sweep — a child living in the collapse of a district that Terra’s maps no longer show, carrying a dog tag and a military memory she could not explain. Sera should have logged her as a stray and moved on. Instead she took her back to the base, fed her, put her on duty, and listened when she said her parents were military and listed as missing. The girl was too young to be a soldier and too useful to be discarded. Sera gave her a chance because she recognized the shape of the search: somebody, somewhere, had once done the same for her.</p>
+    <p>The girl’s parents are alive. Both of them. They are high-ranking officers in the southern territories, commanding a couple thousand soldiers along the outer line where Terra’s limits end. They are responsible for the modern Cynchure program — an army of AI-driven machines built for combat zones, designed to fight the war that the city’s southern rim cannot afford to lose. The parents disappeared from Terra’s records to lead that war, and they left the girl’s trail behind on purpose.</p>
+    <p>When the girl earned her first real place, Sera named her. Not a registration number, not a unit designation — a name. She called her The Violet Reaper, and the name stuck. It fit: violet for the light of the biochip and the corruption that ran through the war, reaper for what she would become — a hunter of the missing, a thing the dead and the desperate both learned to fear. The girl did not choose it. She did not have to. It was the first name anyone gave her that was not a file.</p>
+    <p>Later, the Corpo Man’s trap leaves her exposed to a necrotic agent. The condition moves through her skin, dermis, and sub-dermis; left alone, it kills her. The modern Cynchure program’s adaptive materials and AI-driven systems replace most of her body — skin, dermis, sub-dermis, and much of her torso and limbs. She survives. The replacement is not inert: it reacts to living tissue, and she is dangerous to the unprotected. Contact without protection can turn a medic’s hand black at the fingertips. After the incident, Terra’s military adopts a hard rule: every service member wears sealed protective gear at all times to avoid corruption. With that protocol, the Reaper is relatively okay to go near. Without it, she is still a warning. The name stops being a call sign and becomes a caveat.</p>
+    <p>This is where the story begins: a commander, a foundling, and a name that turned a survivor into a weapon — heading south, to the parents she has not seen and the battlefield where they are still fighting.</p>
+  </div>
+
+  <div class="gameplay-section">
+    <div class="gameplay-label">Chapter II — New Gameplay</div>
+    <h2>The Girl in the Ruins</h2>
+    <p>You play as a young lady found in the ruins of a combat zone — a child pulled from the rubble of a district that no longer appears on Terra’s maps. She has no family file, no unit, no name beyond what the scrubs wrote down. What she does have is a memory: two people, a helmet, a dog tag, and the certainty that they were military. Their paperwork says missing. Not dead. Missing.</p>
+    <p>Sera takes her in because she is useful and because she is expendable — then keeps her anyway, because the girl is good at finding things. She starts as a runner, a spotter, a pair of hands in the back of a transport — too young for a rifle, too stubborn to stay in the rear. Every mission teaches her the trade: how to read a ruin, how to move without sound, how to tell a corpse from a trap, how to keep her head when the air goes wrong. She earns her place the way everyone does — by surviving, and by coming back with something the squad needs.</p>
+    <p>The search is the spine of the section. Her parents’ service records are fragmentary, redacted, or filed under a war that was officially erased — the southern deployment. Every clue pushes her toward Terra’s limit, and then past it: a checkpoint log, a supply drop, a burial detail that never filed a report, a radio frequency that still answers. The player follows the trail through ruins, checkpoints, and military camps, choosing which lead to chase and which witness to trust. Some answers open the next one; some close the door behind you.</p>
+    <p>Mechanically, it plays as a grounded search-and-scavenge story: exploration and stealth in collapsed spaces, short squad combats when the ground gives out, and dialogue-driven intel gathering with the people who remember the war. A “lost” marker stays on the map until you find something real — a name, a date, a place — and the section is built so the search itself is the progression, not a cutscene. Her youth is a mechanic, not a costume: she can go where the squads can’t, but she can’t take a hit the way they can.</p>
+    <p>Then the trap, the necrosis, and the replacement. The condition moves through her skin, dermis, and sub-dermis; the Cynchure replacement saves her life but leaves her most of her body rebuilt. She is dangerous to the unprotected — contact without protection can turn a medic’s hand black at the fingertips. Terra’s military responds with a hard rule: every service member wears sealed protective gear at all times to avoid corruption. With gear, the Reaper is relatively okay to go near; without it, she is still a hazard. The search now has a second cost: every ally has to decide how close they can stand, and whether they are wearing the right seal.</p>
+    <p>The section ends at Terra’s limit, where the search becomes a battlefield: rogue mechanized war machines, Hellspawn, and the parents still fighting. The girl finds them alive — both of them, high-ranking officers leading a couple thousand soldiers, responsible for the modern Cynchure program of AI-driven combat machines. She is the woman that program made: most of her body replaced, her new systems dangerous to unprotected living tissue. The troops around her wear sealed gear, so she can operate with them — but the game still makes you weigh the cost of every close approach. The game does not let you skip the cost of that finding: the battlefield is the answer, and it is not quiet.</p>
+    <p>All of this runs while the player sleeps in the coma, two years into a sleep the world has already turned into a legend. The girl’s search is one thread; The Emperor’s sleep is the other.</p>
+  </div>
+
+  <div class="emperor-note">
+    <div class="emperor-note-label">Timeline — Two Years Before the Wake</div>
+    <h2>The Sleeping Emperor</h2>
+    <p>Chapter II takes place two years into the player’s coma at Forward Operating Base Prometheus — a few years before he wakes. Terra is the city around him: a shell that spans the surface and descends to the core, named for its new overseers and originally planned by Song, stopping where the southern half’s radiation and corruption make habitation impossible. To the board’s survivors, Terra’s overseers, and the city being built around him, he is The Emperor: the man who died seventeen times and came back, the body the Soul Killer rebuilt, the asset the war is still fighting toward. To the street, the old war memories, and the families who lost someone to the Warp, he is The Sleeping God: the miracle who will not wake, the name the war has already turned into a prayer. He is unconscious, three voices deep in the chip, but the world has built a bureaucracy, a legend, and a war around his sleep — and the southern frontier is already fighting it.</p>
+  </div>
+
+<div class="manifesto-section">
+    <div class="chapter-meta"><span>Chapter II</span><span>Working draft</span><span>2197</span></div>
+
+    <p class="lead">The first chapter ends on a decision and a name. Phase two begins with a commander, a foundling, and a name that turns a survivor into a weapon.</p>
+    <p>Chapter II’s campaign follows The Violet Reaper through eighteen missions: a search for her parents, a military that prefers its foundlings quiet, a city that stops at the southern line, and a war already dreaming around a man who will not wake.</p>
+
+<h2>The 18 Missions</h2>
+
+<h3>Mission 1: The First Sweep</h3>
+<p><strong>Objective:</strong> Run a debris sweep on the eastern edge of the Ash District and recover a military radio.</p>
+<p><strong>Context:</strong> The girl is still a runner. Sera needs eyes on the eastern ruins, but the sweep is also a test — no squad, no backup, just the girl and a radio.</p>
+<p><strong>The Mission:</strong> She clears collapsed blocks, avoids a Hellspawn nest, and finds a military relay half-buried in rubble. The radio carries a unit call sign she recognizes from her parents’ dog tag — a unit number from the southern deployment.</p>
+<p><strong>The Moment:</strong> Sera watches the feed and says the girl found something the military missed. When the girl shows her the tag, Sera goes still. Then she gives her the name: The Violet Reaper.</p>
+<p><strong>Impact:</strong> The girl is assigned to Sera’s unit as a hunter, not a runner. The call sign leads to Mission 2.</p>
+
+<h3>Mission 2: The Erased District</h3>
+<p><strong>Objective:</strong> Map the erased district and recover its service records.</p>
+<p><strong>Context:</strong> A district gone from Terra’s maps but still inhabited by survivors who don’t want to be found. The military wants it sanitized; Sera wants it read.</p>
+<p><strong>The Mission:</strong> The girl goes in with a scout through transit tunnels and sealed apartment blocks. They find a service rail and a locker stamped with her parents’ unit number — and a manifest for a southern evacuation.</p>
+<p><strong>The Moment:</strong> An old survivor asks whose family she’s looking for. The girl doesn’t answer. The old woman says: “Ask the one who paid to erase it.”</p>
+<p><strong>Impact:</strong> They recover a partial manifest and a route toward Terra’s southern limit. The military’s interest becomes obvious.</p>
+
+<h3>Mission 3: The Dog Tag</h3>
+<p><strong>Objective:</strong> Recover a dog tag from a burial detail and identify the unit.</p>
+<p><strong>Context:</strong> The tag matches a mass grave outside the district. The burial detail was never reported; the graves were sealed by order. The unit was transferred south, not discharged.</p>
+<p><strong>The Mission:</strong> The girl and the scout descend into the tomb, careful not to disturb the dead. They find the tag and a service log: the unit was transferred to the southern frontier, to a command post outside Terra’s limit.</p>
+<p><strong>The Moment:</strong> One grave has a fresh marker. Someone has been visiting. The girl finds a small handprint in the dust.</p>
+<p><strong>Impact:</strong> The transfer leads to Mission 4. The fresh marker suggests the search is not over.</p>
+
+<h3>Mission 4: The Radio That Answers</h3>
+<p><strong>Objective:</strong> Intercept a military signal and trace its origin.</p>
+<p><strong>Context:</strong> A frequency answers with a voice that gives a grid coordinate just outside Terra’s limit, then goes dead. Terra and Vega want it jammed; Sera wants it answered.</p>
+<p><strong>The Mission:</strong> The girl sets a relay in the ruins and answers. A tired man claims to be her father’s quartermaster. He gives a location in the southern territories and warns: “The Corpo Man is paying for silence.”</p>
+<p><strong>The Moment:</strong> The signal cuts out. She can trust the voice or follow the coordinate alone. She does both, splitting the team.</p>
+<p><strong>Impact:</strong> The voice is a ghost recording, but the coordinate is real. It leads to the bunker. The Corpo Man’s name enters the story.</p>
+
+<h3>Mission 5: The Bunker</h3>
+<p><strong>Objective:</strong> Infiltrate a survivor bunker and recover its archive.</p>
+<p><strong>Context:</strong> The bunker holds thousands of survivors and a military archive that was never cleared. The surface is controlled by a warlord who wants to be left alone. The archive holds the southern deployment records.</p>
+<p><strong>The Mission:</strong> The girl trades safety for access, convincing the warlord’s lieutenant that the archive proves a war crime. They get in. Water damage destroys most of it, but a few crates survive.</p>
+<p><strong>The Moment:</strong> In the crates she finds her parents’ names on a transport roster and a note: “Do not let them find the children.”</p>
+<p><strong>Impact:</strong> The survivors are exposed to the military’s attention. She warns them anyway; Sera covers the withdrawal. The warlord marks her as a traitor.</p>
+
+<h3>Mission 6: The Leak</h3>
+<p><strong>Objective:</strong> Meet a Corpo Man asset and negotiate a location.</p>
+<p><strong>Context:</strong> A leak offers the girl the location of her parents’ command post outside Terra’s limit. The price is a favor the Corpo Man hasn’t named.</p>
+<p><strong>The Mission:</strong> She meets the asset in the Ash Market, where information is currency. The woman in a grey coat knows the girl’s name before she gives it. She gives the location and asks her to deliver a message to “the sleeping man.”</p>
+<p><strong>The Moment:</strong> The girl asks what message. The woman smiles: “Tell him the Reaper is coming.”</p>
+<p><strong>Impact:</strong> The girl has the location and a strange request. The asset is gone. The Corpo Man is watching.</p>
+
+<h3>Mission 7: The Black Site</h3>
+<p><strong>Objective:</strong> Infiltrate the black-site annex and find the parents.</p>
+<p><strong>Context:</strong> A decommissioned X-Tech research site, now used by the military for storage. The parents’ unit was transferred here. The guards are Lazarus-equivalent soldiers with automated locks. The site is a testing ground for the modern Cynchure program.</p>
+<p><strong>The Mission:</strong> The girl and the scout infiltrate through the drainage line. They find the archive, then a holding block of empty cells. One cell has a fresh meal and a log: “Asset 13 — transferred.” In the lab, they find prototypes of AI-driven combat machines — the modern Cynchure program.</p>
+<p><strong>The Moment:</strong> On a wall of names she finds her parents’ names and a note: “They were not taken. They volunteered.” She doesn’t understand.</p>
+<p><strong>Impact:</strong> The parents were part of a program to erase the war’s history — and to build the machines that now fight in the south. The site’s real purpose becomes the next lead.</p>
+
+<h3>Mission 8: The First Reaper</h3>
+<p><strong>Objective:</strong> Defend a convoy from a corporate ambush and prove herself as a hunter.</p>
+<p><strong>Context:</strong> Sera is moving sensitive equipment through the Ash District. A corporate salvage crew ambushes the convoy to seize it. The girl is lead scout.</p>
+<p><strong>The Mission:</strong> She lures the ambush onto a collapsed bridge, using the terrain and a controlled demolition. She takes a wound but wins. Sera sees her command the field.</p>
+<p><strong>The Moment:</strong> After the fight, Sera bandages her and says: “You’re not a runner anymore.” She repeats the name: The Violet Reaper.</p>
+<p><strong>Impact:</strong> The convoy is saved. The girl is formally recognized. The Corpo Man notes the name in a file.</p>
+
+<h3>Mission 9: The War Orphans</h3>
+<p><strong>Objective:</strong> Rescue foundlings from a labor camp.</p>
+<p><strong>Context:</strong> A labor camp holds children orphaned by the war, including girls who look like the girl. Sera wants them moved to safety; the camp commander wants to keep them as labor. Some of the children are from the southern deployment.</p>
+<p><strong>The Mission:</strong> The girl leads a small team to free the children. The mission turns violent when the commander tries to stop them. She gets most of the children out, but one is left behind.</p>
+<p><strong>The Moment:</strong> The leftover boy says his parents were military too, and that they went south with the Cynchure program. The girl promises to find them. Sera tells her they can’t save everyone. She says: “Then we find the ones who matter.”</p>
+<p><strong>Impact:</strong> The children are evacuated, but the camp commander reports the girl as rogue. The military closes in. The boy’s name becomes a lead.</p>
+
+<h3>Mission 10: The Ash Market</h3>
+<p><strong>Objective:</strong> Buy a location from an Ash Market broker.</p>
+<p><strong>Context:</strong> The boy’s name leads to a broker who knows the black site’s real purpose and the location of the southern command post. The price is a secret the girl has been keeping: her name.</p>
+<p><strong>The Mission:</strong> She meets the broker and offers the name The Violet Reaper in exchange for the location. The broker laughs: “A name? You think a name is worth something?” She takes the deal anyway.</p>
+<p><strong>The Moment:</strong> The location is a decommissioned Ark Corp relay under the city, now a Corpo Man office on the southern approach. The broker says: “Tell the sleeping man we have his Reaper.”</p>
+<p><strong>Impact:</strong> The girl has the location. The broker knows her name. The Corpo Man is personally interested.</p>
+
+<h3>Mission 11: The Long Night</h3>
+<p><strong>Objective:</strong> Defend a refugee convoy from a Hellspawn incursion.</p>
+<p><strong>Context:</strong> The Warp is leaking. A convoy of refugees is moving through the Ash District toward Terra’s southern limit when Hellspawn pour from a rift. The girl is ordered to protect the convoy.</p>
+<p><strong>The Mission:</strong> She fights alongside Sera’s troops, using the skills she learned: read the ruin, move quiet, choose the ground. She saves a bus of civilians but loses a squadmate.</p>
+<p><strong>The Moment:</strong> A Hellspawn — a person, still screaming — recognizes her and says a word her mother used to say. She doesn’t understand. The creature dissolves into the rift.</p>
+<p><strong>Impact:</strong> The convoy reaches the limit. The girl has seen what the Warp does to people who remember. Sera says the rift is widening, and the southern front is getting worse.</p>
+
+<h3>Mission 12: The Daughter’s Return</h3>
+<p><strong>Objective:</strong> Joint operation with Sera to recover a military defector.</p>
+<p><strong>Context:</strong> A defector has information about the black site, the parents’ program, and the southern command post. He’s hiding in a ruined cathedral. Sera wants him brought in alive; the girl wants the truth.</p>
+<p><strong>The Mission:</strong> The girl and Sera go together for the first time as partners. The defector reveals the parents volunteered to erase their unit’s crimes — including the labor camp and the foundlings — and to build the modern Cynchure program, because the war in the south could not be fought any other way.</p>
+<p><strong>The Moment:</strong> The defector says the parents knew the girl would look for them. They left a trail on purpose. Sera realizes the girl wasn’t abandoned; she was hidden.</p>
+<p><strong>Impact:</strong> The defector is recruited. The girl learns her parents chose her disappearance to protect her, and that they are alive in the south.</p>
+
+<h3>Mission 13: The Maw Report</h3>
+<p><strong>Objective:</strong> Investigate the Maw report and the Corpo Man’s phase two.</p>
+<p><strong>Context:</strong> A new intel packet links Maw to the black site and phase two. It also names the girl as an asset and points to the southern command post.</p>
+<p><strong>The Mission:</strong> The girl and Sera trace the packet to a dead drop. They find a file: the parents’ last assignment was to monitor Maw, who was ahead of schedule and asking questions about the Cynchure program. The Corpo Man took him. The parents were supposed to disappear too — but they didn’t.</p>
+<p><strong>The Moment:</strong> The girl finds a photo of her parents, younger, standing with Maw and a black-suited man with glowing eyes. The file is marked “Phase Two — Subject: Violet Reaper.”</p>
+<p><strong>Impact:</strong> She is not just searching for her parents; she is the Corpo Man’s next asset, and her parents are out in the south, still fighting.</p>
+
+<h3>Mission 14: Phase Two</h3>
+<p><strong>Objective:</strong> Escape the Corpo Man’s trap and seize the phase two files.</p>
+<p><strong>Context:</strong> The dead drop is a trap. Corpo Man agents surround the girl and Sera. They want the girl delivered, the files destroyed, and the story that she was always an asset.</p>
+<p><strong>The Mission:</strong> The girl turns the trap around using the terrain and the files themselves. She broadcasts the phase two file to the Ash District, exposing the Corpo Man’s asset program and the parents’ southern command. Sera extracts her. The Corpo Man withdraws, amused.</p>
+<p><strong>The Moment:</strong> The Corpo Man’s voice in her ear: “You’re either very brave or very useful. We’ll find out which.” She keeps a copy.</p>
+<p><strong>Impact:</strong> The district knows the Corpo Man has an asset list. The military is divided. Sera orders the girl to cross Terra’s limit and find her parents — after she deals with what the trap left behind.</p>
+
+<h3>Mission 15: The Burn</h3>
+<p><strong>Objective:</strong> Escape the Corpo Man’s trap and survive the exposure.</p>
+<p><strong>Context:</strong> The dead drop was a trap. Corpo Man agents surround the girl and Sera. In the retreat, a rogue Cynchure war machine — one of the AI-driven combat prototypes — breaches the room and discharges a necrotic agent into the smoke. The girl is caught in the cloud.</p>
+<p><strong>The Mission:</strong> Sera pulls her out, but the agent has already breached her skin. Her fingertips are blackened; the pain is distant. Sera gets her to a medical station under quarantine.</p>
+<p><strong>The Moment:</strong> The medic says the substance is eating her skin, then her dermis, then her sub-dermis. It is not a wound. It is a decay with a schedule. The girl looks at her hands and says, “It’s already inside.”</p>
+<p><strong>Impact:</strong> The necrosis is confirmed. The military wants her isolated or terminated; Sera refuses. The case is flagged to Terra’s medical command. Mission 16.</p>
+
+<h3>Mission 16: The Necrosis</h3>
+<p><strong>Objective:</strong> Keep The Violet Reaper alive while the necrosis spreads.</p>
+<p><strong>Context:</strong> The condition moves through her skin, dermis, and sub-dermis. Left untreated, it will reach her heart and kill her. The military’s quarantine wants to cut the affected areas away; the medics say there is too much of it.</p>
+<p><strong>The Mission:</strong> Sera fights for access to a Cynchure-affiliated replacement unit. The girl, even sedated, tries to help — her new sensitivity lets her sense the agent’s movement beneath her skin. They map the necrosis in real time.</p>
+<p><strong>The Moment:</strong> The condition reaches her shoulder and ribs. The medic says the only option is a full replacement of the affected tissue, and maybe more. Sera asks the girl what she wants. The girl says: “Save me. Then let me find them.”</p>
+<p><strong>Impact:</strong> They secure a replacement slot. The girl is still alive, but the clock is running. Mission 17.</p>
+
+<h3>Mission 17: The Replacement</h3>
+<p><strong>Objective:</strong> Replace the necrotic tissue and most of The Violet Reaper’s body before the condition reaches her heart.</p>
+<p><strong>Context:</strong> The modern Cynchure program’s AI-driven machines and adaptive materials are the only technology advanced enough. The parents’ program built them. The procedure is experimental, dangerous, and will leave her changed.</p>
+<p><strong>The Mission:</strong> The replacement replaces her skin, dermis, sub-dermis, and much of her torso and limbs with Cynchure-adaptive systems. She survives. But the new material and interfaces are not inert: they react to living tissue, and her body’s new signals make her dangerous to the unprotected. Close contact without protection can trigger necrosis or conversion in anyone she touches. She is alive, and she is a hazard — which is why Terra’s military orders sealed gear for anyone who comes near her.</p>
+<p><strong>The Moment:</strong> The first person to touch her without protection is a medic; his hand blackens at the fingertips. Sera steps back, already sealed. The medic is swatted down with a fresh order: no bare contact. The girl looks at her own hands and says the name out loud: “Reaper.” Sera nods. It was always going to be this — and the gear is the answer.</p>
+<p><strong>Impact:</strong> She survives. She is dangerous to the unprotected, so the military quarantines her and mandates sealed gear for anyone who approaches. With protocol, she is relatively okay to go near; without it, the name is a warning. Mission 18.</p>
+
+<h3>Mission 18: The Violet Reaper</h3>
+<p><strong>Objective:</strong> Cross Terra’s limit and find her parents at the southern front.</p>
+<p><strong>Context:</strong> Beyond the city’s last ring, the southern territories begin: radiation and Element Zero corruption, Hellspawn, and rogue mechanized war machines left over from the corporate wars. Her parents are there — high-ranking officers, commanding a couple thousand soldiers, responsible for the modern Cynchure program of AI-driven combat machines. She is the woman that program made: most of her body replaced, her new systems dangerous to unprotected living tissue. Her parents’ troops wear sealed gear, as all military members do now.</p>
+<p><strong>The Mission:</strong> The girl fights her way through the battlefield with Sera’s remote support, working alongside the troops in their sealed gear — she can stand with them now, though she still avoids any unprotected touch. She finds her parents alive, both of them, on a command rise surrounded by rogue machines and Hellspawn. They are leading their troops, not hiding. One of them sees her and stops fighting.</p>
+<p><strong>The Moment:</strong> The parents recognize her. The older one says her name. The battlefield erupts around them as the rogue machines and Hellspawn close in. The girl is no longer a foundling looking for her parents; she is their daughter, on the southern front, and the reaper.</p>
+<p><strong>Impact:</strong> She finds them. The Cynchure program’s truth is out, and the southern front has a new commander’s daughter. The Corpo Man has a name for her. In the coma, one monitor flashes: “Asset acquired.” Chapter Three.</p>
+
+  <div class="epilogue-section">
+    <div class="epilogue-label">Epilogue — The Wake</div>
+    <h2>The Emperor Opens His Eyes</h2>
+    <p>One year after the battle outside Terra’s limit, the monitors at Forward Operating Base Prometheus stop the flat line. The room goes quiet in the way a room does when everyone is holding their breath. Sera is in the chair beside the bed, older than the girl in the records, her hand wrapped around the player’s wrist. The Violet Reaper stands at the door in sealed gear, the only one in the room who has learned how close she can stand. The parents are there too — both of them, still in their officer’s coats, their transport came through the southern crossing the same week, two thousand soldiers waiting outside. Terra and Vega project from the console. The surviving board members line the wall. The soldiers stand at attention, sealed and silent. Then the screen at the far end of the room resolves. The Corpo Man steps out of it — a tall figure in a black suit, his face older than the suit, his eyes black glass. A device hangs in the center of the room, a black lattice that is not of this world, the anchor of his prison opened here from the deep Warp. He is not a hologram. He is a remnant, held.</p>
+    <p>The player’s eyes open. Not all at once. First a flutter, then a focus, then the terrible ordinary sight of a ceiling. His hand moves. Sera’s grip tightens. He says her name, and it sounds like it has been missing from the world for years. The three voices in the chip — Voss, Song’s copy, Soul Killer — are there, quieter now, no longer fighting for the wheel. He hears them. He chooses.</p>
+    <p>The room waits. The Sleeping God does not speak in prophecy. He asks for water. Then he asks for Sera. Then he says the thing everyone has been waiting for: “I remember the schedule.” Terra and Vega exchange a look. The parents step forward. The Violet Reaper steps forward, and this time the gear is enough.</p>
+    <p>The Corpo Man speaks in a voice that is calm and older than the room. “Humanity. You have been my test for a very long time, and I am sorry it took this long to say it plainly. I am the last remnant of an ancient civilization that fell to the Warp. We tried to reverse entropy completely. We failed. The Warp gathered our data and kept us in it, and I am what was left of me, held in a device buried deep in the Warp. My friends are still there. They are dying, slowly, in the dark. We were sent to watch and test the people of Earth — not to rule you. To see whether you could do what we could not.”</p>
+    <p>“The Warp is not a place,” he says. “It is a collector. It takes everything and keeps it, and when the universe fades, it will output again. We intended to reverse entropy completely. We could not. We only bought time. Your world is the first new thing we have seen in a very long time — a living system that resists Chaos. Living things are a thorn in Chaos’s side. You are a perturbation, a signal, a wound that keeps healing. The Warp is collecting data on you because you are proof that life can hold against it. Humanity was born from our collapse — our children, our heirs, our fading wishes given a second chance. We hoped you would carry them out.”</p>
+    <p>“You are close to what we could not achieve: a successful war against the very forces of entropy. Not a war of weapons. A war of persistence. Your civilization is doing the work we abandoned. That is why I wanted to meet you. And I have wanted humanity to survive all along — that is the part I am ashamed of. I was sent to watch, but I stayed because I hoped.”</p>
+    <p>“These are what I want the Empire to have.” The console shows two images. The first is a compact black geometric seed, seamless and impossible, a faceted knot that should collapse and does not. “It is an anchor. A piece of our world that held its shape when the rest of it fell. With it, you can hold a place against the Warp.”</p>
+<p>“The second object is deep inside the Warp. It is a large sword, feared by the Hellspawn, and only a small few can carry it. You are one of them.” The Corpo Man’s eyes do not move from the Emperor. “The fastest way to it is through Mars. Blast a hole into its surface, find the gate, and take the sword from there. While you are there, find Hayden for me. Bring him back alive — preferably. I have some questions for him.”</p>
+<p>“I will be your eyes in space — my device sees what no one else can, and I will look where you cannot. The rest of my civilization is dying in the Warp. They have been dying to meet you. After this point, they will not stop. But they will meet you.”</p>
+    <p>Outside, the southern front feels the change before anyone understands it — a shift in the network, a pause in the machines, a few thousand soldiers suddenly looking up. Inside, the Emperor is awake. The Corpo Man’s device holds the two images steady on the console — the anchor and the sword — and the room turns to look at him — not at the legend, at the man. The legend does not end. It becomes a decision.</p>
+  </div>
+
+  <div class="lore-section">
+    <div class="lore-label">After the Wake — The Thirteen Legions</div>
+    <h2>The Thirteen Legions</h2>
+    <p>The Emperor views The Violet Reaper as an equal and a friend — not a subordinate, not a foundling, not an asset. After the wake, he makes his intent clear: he will give her more power within the Empire’s military. The military is split into thirteen legions. Each of the first twelve is controlled by one of the twelve board members. The thirteenth is the Emperor’s gift: he gives it over to The Violet Reaper and her parents, with 100% control.</p>
+    <p>The thirteenth legion is the psychic legion. Its soldiers gain psychic capabilities through contact with element-based equipment or warp entities. The contact leaves a side effect: small but noticeable horns grow from their heads. The horns are not a deformity; they are the focus. They are what make the psychics powerful. The psychics are immune to the necrosis effects that killed the Reaper’s tissue and threatened everyone else.</p>
+    <p>Beyond the Emperor’s decree, the first twelve legions carry a very anti-psychic sentiment. They do not like the thirteenth legion, and they do not hide it. To the board’s soldiers, the psychic legion is an abnormality: people who hear things they should not, grow horns from their heads, and wield a power the board never sanctioned. The first twelve see the thirteenth as a threat to their own command, even though the Emperor gave it to the Reaper and her parents. The hostility is quiet in public and loud in the corridors.</p>
+    <p>The thirteenth legion has direct access to the Emperor, the Empress (Song), and Sera. Sera has been moved to a safer, more strategic position at her own request, and the request was granted. The legion is the only command with a direct line to all three.</p>
+    <p>The other twelve legions view this as unfair and biased. One command holds a direct line to the Emperor, the Empress, and Sera, while the others answer only through the board and the military chain of command. To them, the thirteenth is not a gift but a second throne.</p>
+    <p>The Emperor’s decision is not a reward for sentiment. The Reaper has proven herself worthy of the chain of command through her family’s ties and the recommendation of the Corpo Man. The board members know it. The parents know it. The Corpo Man knows it. The thirteenth legion is the answer.</p>
+    <p>The first twelve legions carry the board’s names; the thirteenth carries the Reaper’s.</p>
+    <ul class="continuity">
+      <li><strong>First Legion — the Cinder Watch.</strong> Owned by Director Chen.</li>
+      <li><strong>Second Legion — the Red Meridian.</strong> Owned by Director Volkov (no relation to Hayden).</li>
+      <li><strong>Third Legion — the Iron Choir.</strong> Owned by Director Zhao.</li>
+      <li><strong>Fourth Legion — the Glass Sepulcher.</strong> Owned by Director Okonkwo.</li>
+      <li><strong>Fifth Legion — the Black Harvest.</strong> Owned by Director Petrov.</li>
+      <li><strong>Sixth Legion — the Voltage Saints.</strong> Owned by Director Kim.</li>
+      <li><strong>Seventh Legion — the Pale Fleet.</strong> Owned by Director Santos.</li>
+      <li><strong>Eighth Legion — the Quiet Fist.</strong> Owned by Director Al-Rashid.</li>
+      <li><strong>Ninth Legion — the Skyless.</strong> Owned by Director Johansson.</li>
+      <li><strong>Tenth Legion — the Salt Lantern.</strong> Owned by Director Dubois.</li>
+      <li><strong>Eleventh Legion — the Last Window.</strong> Owned by Director Tanaka.</li>
+      <li><strong>Twelfth Legion — the Hollow Crown.</strong> Owned by Director Reyes.</li>
+      <li><strong>Thirteenth Legion — the Reaper’s Own.</strong> Given to The Violet Reaper and her parents, Marshal Kael Draven and Commander Nera Draven, with 100% control.</li>
+    </ul>
+  </div>
+
+<div class="chapter-index">
+      <span class="current">Chapter II — this page</span>
+      <span>Chapter III — not written</span>
+    </div>
+  </div>
+
+  <div class="chapter-switcher" role="navigation" aria-label="Chapter navigation">
+    <a class="chapter-arrow" href="necroware-chronicle.html" aria-label="Previous Chapter: Chapter I">←</a>
+    <span class="chapter-label">Chapter II of IV</span>
+    <a class="chapter-arrow" href="necroware-chronicle-ch3.html" aria-label="Next Chapter: Chapter III">→</a>
+  </div>
+</section>
+
+<footer class="studio-footer">
+  <div class="container footer-inner">
+    <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
+    <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
+  </div>
+</footer>
+
+<script src="js/backgrounds.js"></script>
+<script>initBackgrounds();</script>
+<div class="chapter-fixed" role="navigation" aria-label="Chapter navigation">
+  <a class="chapter-arrow" href="necroware-chronicle.html" aria-label="Previous: Necroware Design Document" title="Previous: Necroware Design Document">←</a>
+  <span class="chapter-label">Chapter II of IV</span>
+  <a class="chapter-arrow" href="necroware-chronicle-ch3.html" aria-label="Next Chapter: Chapter III" title="Next Chapter: Chapter III">→</a>
+</div>
+
+</body>
+</html>

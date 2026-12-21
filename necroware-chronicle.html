@@ -342,85 +342,98 @@ table.doc-table tr:hover td { background: rgba(220, 20, 60, 0.03); }
 @media (max-width: 768px) { .chronicle-callout { align-items: flex-start; } .chronicle-callout a { width: 100%; text-align: center; } }
 .chronicle-back { margin-top: 1.5rem; }
 .chronicle-back a { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); border: 1px solid var(--accent); padding: 0.6rem 0.8rem; }
+.chapter-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.chapter-strip a {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+.chapter-strip a:hover { color: var(--accent); border-color: var(--accent); }
+.chapter-strip a.current { color: var(--accent); border-color: var(--accent); }
 </style>
 
+<link rel="stylesheet" href="js/chapter-switcher.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/document-toc.css">
 </head>
 
-<body data-bg="particles">
+<body class="chapter-page" data-bg="particles">
 
 
 
-<nav>
+<nav class="studio-nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <div class="logo">Ashen Wastes Studios</div>
+    <a class="logo" href="index.html">Ashen Wastes Studios</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="ai.html">AI</a></li>
-      <li><a href="gaming-technology.html">Gaming Technology</a></li>
-      <li><a href="wasteland-engine-docs.html">Engine Docs</a></li>
       <li><a href="games.html">Games</a></li>
-      <li><a href="necroware.html">Necroware</a></li>
-      <li><a href="necroware-chronicle.html" class="active">Chronicle</a></li>
-      <li><a href="donor-assistance.html">Donor Assistance</a></li>
-      <li><a href="https://discord.gg/WBmspPQenP" target="_blank" rel="noopener">Discord</a></li>
+      <li><a href="necroware.html" class="active" aria-current="location">Necroware</a></li>
+      <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+      <li><a href="wasteland-engine-docs.html">Engine docs</a></li>
+      <li><a href="ai.html">AI research</a></li>
       <li><a href="philosophy.html">Philosophy</a></li>
+      <li><a href="donor-assistance.html">Donor assistance</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="page-header container">
   <div class="breadcrumb"><a href="index.html">Home</a> / Games / <a href="necroware.html">Necroware</a> / Chronicle</div>
-  <h1>The Chronicle.</h1>
-  <p>The full story of Necroware — the world, the factions, the prelude, the campaign, the side missions, and the epilogue. The design systems live on the <a href="necroware.html">design page</a>.</p>
+  <h1>The Necroware Chronicle</h1>
+  <p>Read the story, meet the factions, and follow the campaign. For combat, progression, and other systems, see the <a href="necroware.html">design document</a>.</p>
   <span class="status-badge">In Development</span>
-  <div class="chronicle-back"><a href="necroware.html">← Back to the Design Document</a></div>
-</header>
+    <div class="chronicle-back"><a href="necroware.html">← Back to the Design Document</a></div>
+      <nav class="chapter-strip" aria-label="Chapters">
+        <a href="necroware-chronicle.html" class="current">Chapter I</a>
+        <a href="necroware-chronicle-ch2.html">Chapter II</a>
+        <a href="necroware-chronicle-ch3.html">Chapter III</a>
+        <a href="necroware-chronicle-ch4.html">Chapter IV</a>
+      </nav>
+    </header>
 
 <section class="container">
 
-<div id="toc-sidebar" style="position: fixed; top: 80px; left: 0; width: 200px; height: calc(100vh - 80px); overflow-y: auto; background: rgba(10, 10, 15, 0.95); border-right: 1px solid var(--accent); padding: 20px 15px; z-index: 50; backdrop-filter: blur(10px);">
-  <h3 style="color: var(--accent); font-size: 14px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">Chronicle Contents</h3>
-  <nav style="display: flex; flex-direction: column; gap: 8px;">
-    <a href="necroware.html" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">← Design Document</a>
-    <a href="#the-world-2" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The World</a>
-    <a href="#locations" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Locations</a>
-    <a href="#factions" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Factions</a>
-    <a href="#daily-life" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Daily Life</a>
-    <a href="#core-themes" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Core Themes</a>
-    <a href="#ark-before-storm" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Ark Before the Storm</a>
-    <a href="#humanitarian-lie" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Humanitarian Lie</a>
-    <a href="#the-origin" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Origin</a>
-    <a href="#the-world-later" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The World (Rise of Corps)</a>
-    <a href="#corpo-man" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Shadow Ledger (Corpo Man)</a>
-    <a href="#lazarus-initiative" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Lazarus Initiative</a>
-    <a href="#clusterfuck" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Clusterfuck</a>
-    <a href="#reconstruction" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Reconstruction</a>
-    <a href="#elevator-drop" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Elevator Drop</a>
-    <a href="#second-elevator" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Second Elevator</a>
-    <a href="#biochip" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Biochip</a>
-    <a href="#the-coup" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Coup</a>
-    
-    
-    <a href="#gameplay" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Gameplay — The Player Experience</a>
-    <a href="#prelude" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Prelude — The Man You Were</a>
-    
-    
-    <a href="#campaign" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Campaign — The 30 Missions</a>
-    <a href="#side-missions" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Side Missions — Memories of Voss</a>
-    <a href="#elemental-corruption" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Elemental Corruption</a>
-    <a href="#campaign-part2" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Campaign Part 2 — The Fall</a>
-    <a href="#elemental-warp" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Elemental Warp</a>
-    <a href="#after-warp" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">After the Warp</a>
-    <a href="#before-beginning" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Before the Beginning</a>
-    <a href="#the-return" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Return — Nine Missions</a>
-    <a href="#quiet-wars" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Quiet Wars — Side Stories</a>
-    <a href="#song-from-beyond" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Song From Beyond The Grave</a>
-    <a href="#epilogue" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Epilogue — The Soul Killer</a>
-    <a href="#tagline-final" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Tagline</a>
-  </nav>
-</div>
-
-<div style="margin-left: 200px;">
+<div class="document-layout">
+<aside class="document-toc" aria-labelledby="contents-title">
+  <h3 id="contents-title">Table of Contents</h3>
+  <a href="necroware.html">← Design Document</a>
+  <a href="#the-world-2">The World</a>
+  <a href="#locations">Locations</a>
+  <a href="#factions">Factions</a>
+  <a href="#daily-life">Daily Life</a>
+  <a href="#core-themes">Core Themes</a>
+  <a href="#ark-before-storm">The Ark Before the Storm</a>
+  <a href="#humanitarian-lie">The Humanitarian Lie</a>
+  <a href="#the-origin">The Origin</a>
+  <a href="#the-world-later">The World (Rise of Corps)</a>
+  <a href="#corpo-man">The Shadow Ledger (Corpo Man)</a>
+  <a href="#lazarus-initiative">The Lazarus Initiative</a>
+  <a href="#clusterfuck">The Clusterfuck</a>
+  <a href="#reconstruction">The Reconstruction</a>
+  <a href="#elevator-drop">The Elevator Drop</a>
+  <a href="#second-elevator">The Second Elevator</a>
+  <a href="#biochip">The Biochip</a>
+  <a href="#the-coup">The Coup</a>
+  <a href="#gameplay">Gameplay — The Player Experience</a>
+  <a href="#prelude">Prelude — The Man You Were</a>
+  <a href="#campaign">Campaign — The 30 Missions</a>
+  <a href="#side-missions">Side Missions — Memories of Voss</a>
+  <a href="#elemental-corruption">The Elemental Corruption</a>
+  <a href="#campaign-part2">Campaign Part 2 — The Fall</a>
+  <a href="#elemental-warp">The Elemental Warp</a>
+  <a href="#after-warp">After the Warp</a>
+  <a href="#before-beginning">Before the Beginning</a>
+  <a href="#the-return">The Return — Nine Missions</a>
+  <a href="#quiet-wars">The Quiet Wars — Side Stories</a>
+  <a href="#song-from-beyond">Song From Beyond The Grave</a>
+  <a href="#epilogue">Epilogue — The Soul Killer</a>
+  <a href="#tagline-final">Tagline</a>
+</aside>
+<div>
 
   <div class="section">
 
@@ -2450,14 +2463,30 @@ And she's not hiding anymore. Neither of her. The real one, standing right here,
     <h2 id="tagline-final">Tagline</h2>
     <p style="font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--accent);">"The war is never over.."</p>
   </div>
-</div> <!-- /margin-left wrapper -->
+</div> <!-- document content -->
+</div> <!-- document layout -->
 
 </section>
 
-<footer>
+<style>
+  .chapter-switcher { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 3rem 0 2rem; padding: 1rem 1.25rem; border: 1px solid var(--border); background: rgba(220, 20, 60, 0.035); }
+  .chapter-switcher .chapter-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-muted); text-align: center; }
+  .chapter-switcher .chapter-arrow { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; border: 1px solid var(--accent); color: var(--accent); font-size: 1.35rem; line-height: 1; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .chapter-switcher .chapter-arrow:hover { background: var(--accent); color: #0b0b0f; }
+  .chapter-switcher .chapter-arrow.is-disabled { border-color: var(--border); color: var(--ink-muted); opacity: 0.35; pointer-events: none; }
+  @media (max-width: 600px) { .chapter-switcher { flex-wrap: wrap; } .chapter-switcher .chapter-label { order: 3; width: 100%; } }
+</style>
+
+<div class="chapter-switcher" role="navigation" aria-label="Chapter navigation">
+  <a class="chapter-arrow" href="necroware.html" aria-label="Previous: Necroware Design Document" title="Previous: Necroware Design Document">←</a>
+  <span class="chapter-label">Chapter I of IV — The Chronicle</span>
+  <a class="chapter-arrow" href="necroware-chronicle-ch2.html" aria-label="Next Chapter: Chapter II">→</a>
+</div>
+
+<footer class="studio-footer">
   <div class="container footer-inner">
-    <span>&copy; 2026 Ashen Wastes Studios. All rights reserved.</span>
-    <span>Unauthorized copying or redistribution prohibited.</span>
+    <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
+    <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
   </div>
 </footer>
 
@@ -2465,17 +2494,12 @@ And she's not hiding anymore. Neither of her. The real one, standing right here,
 <script>initBackgrounds();</script>
 
 
-<script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      document.querySelectorAll('#toc-sidebar nav a').forEach(a => a.classList.remove('active'));
-      const link = document.querySelector(`#toc-sidebar nav a[href="#${entry.target.id}"]`);
-      if (link) link.classList.add('active');
-    }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll('[id]').forEach(section => observer.observe(section));
-</script>
+
+<div class="chapter-fixed" role="navigation" aria-label="Chapter navigation">
+  <a class="chapter-arrow" href="necroware.html" aria-label="Previous: Necroware Design Document" title="Previous: Necroware Design Document">←</a>
+  <span class="chapter-label">Chapter I of IV</span>
+  <a class="chapter-arrow" href="necroware-chronicle-ch2.html" aria-label="Next Chapter: Chapter II">→</a>
+</div>
+
 </body>
 </html>

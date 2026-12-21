@@ -388,31 +388,31 @@ nav { position: relative; z-index: 10;
   color: var(--ink);
 }
 </style>
+<link rel="stylesheet" href="css/studio.css">
 </head>
 
 <body data-bg="starfield">
 
-  <nav>
+  <nav class="studio-nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <div class="logo">Ashen Wastes Studios</div>
+      <a class="logo" href="index.html">Ashen Wastes Studios</a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="ai.html">AI</a></li>
-        <li><a href="gaming-technology.html">Gaming Technology</a></li>
-        <li><a href="wasteland-engine-docs.html">Engine Docs</a></li>
-        <li><a href="games.html">Games</a></li>
+        <li><a href="games.html" class="active" aria-current="page">Games</a></li>
         <li><a href="necroware.html">Necroware</a></li>
-        <li><a href="donor-assistance.html">Donor Assistance</a></li>
-        <li><a href="https://discord.gg/WBmspPQenP" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+        <li><a href="wasteland-engine-docs.html">Engine docs</a></li>
+        <li><a href="ai.html">AI research</a></li>
         <li><a href="philosophy.html">Philosophy</a></li>
+        <li><a href="donor-assistance.html">Donor assistance</a></li>
       </ul>
     </div>
   </nav>
 
   <header class="page-header container">
     <div class="breadcrumb"><a href="index.html">Home</a> / Games</div>
-    <h1>Original titles.</h1>
-    <p>Games built on our own technology — powered by Wasteland Engine and Nova Renderer.</p>
+    <h1>Our games</h1>
+    <p>Read the design documents for Necroware, our cyberpunk RPG, and Hundredfold, our open-world MMORPG concept.</p>
   </header>
 
   <section class="container">
@@ -428,12 +428,21 @@ nav { position: relative; z-index: 10;
           <p>A dark cyberpunk world where death is a subscription service, AI replaced humanity, and the only work left is dying for the corporations that own everything. <a href="necroware.html" style="color: var(--accent);">Learn more →</a></p>
         </div>
       </div>
+      <div class="game-card">
+        <div class="game-thumb" aria-hidden="true">100 FLOORS</div>
+        <div class="game-info">
+          <h3><a href="hundredfold.html">Hundredfold</a></h3>
+          <div class="status">Design Concept · Working Title</div>
+          <p>A $19.99 open-world MMORPG with 100 planned floors, a tough boss on each, and new floors and quests unlocked through live updates. It also tests large-scale worlds with close-to-lifelike NPCs. <a href="hundredfold.html" style="color: var(--accent);">Read the design document →</a></p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer>
+  <footer class="studio-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Ashen Wastes Studios. All rights reserved.</span>
-      <span>Unauthorized copying or redistribution prohibited.</span>
+      <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
+      <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
     </div>
   </footer>
 

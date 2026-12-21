@@ -1,0 +1,112 @@
+.chapter-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 3rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  background: rgba(220, 20, 60, 0.035);
+}
+
+.chapter-switcher .chapter-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.chapter-switcher .chapter-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.35rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chapter-switcher .chapter-arrow:hover {
+  background: var(--accent);
+  color: #0b0b0f;
+}
+
+.chapter-switcher .chapter-arrow.is-disabled {
+  border-color: var(--border);
+  color: var(--ink-muted);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .chapter-switcher { flex-wrap: wrap; }
+  .chapter-switcher .chapter-label { order: 3; width: 100%; }
+}
+
+/* Fixed bottom chapter navigation */
+.chapter-page { padding-bottom: 6rem; }
+
+.chapter-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(10, 10, 15, 0.94);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.chapter-fixed .chapter-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.chapter-switcher .chapter-arrow,
+.chapter-fixed .chapter-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.35rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.chapter-switcher .chapter-arrow:hover,
+.chapter-fixed .chapter-arrow:hover {
+  background: var(--accent);
+  color: #0b0b0f;
+}
+
+.chapter-switcher .chapter-arrow.is-disabled,
+.chapter-fixed .chapter-arrow.is-disabled {
+  border-color: var(--border);
+  color: var(--ink-muted);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .chapter-fixed { gap: 0.75rem; }
+  .chapter-fixed .chapter-label { font-size: 0.65rem; }
+}

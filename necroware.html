@@ -342,21 +342,9 @@ table.doc-table tr:hover td { background: rgba(220, 20, 60, 0.03); }
 @media (max-width: 768px) { .chronicle-callout { align-items: flex-start; } .chronicle-callout a { width: 100%; text-align: center; } }
 </style>
 
-<script>
-// Simple active TOC highlighting
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      document.querySelectorAll('#toc-sidebar nav a').forEach(a => a.classList.remove('active'));
-      const link = document.querySelector(`#toc-sidebar nav a[href="#${entry.target.id}"]`);
-      if (link) link.classList.add('active');
-    }
-  });
-}, { threshold: 0.5 });
 
-// Observe all sections with IDs
-document.querySelectorAll('[id]').forEach(section => observer.observe(section));
-</script>
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/document-toc.css">
 </head>
 <body data-bg="particles">
 
@@ -364,47 +352,44 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
 
 
 
-<nav>
+<nav class="studio-nav" aria-label="Main navigation">
   <div class="nav-inner">
-    <div class="logo">Ashen Wastes Studios</div>
+    <a class="logo" href="index.html">Ashen Wastes Studios</a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="ai.html">AI</a></li>
-      <li><a href="gaming-technology.html">Gaming Technology</a></li>
-      <li><a href="wasteland-engine-docs.html">Engine Docs</a></li>
       <li><a href="games.html">Games</a></li>
-      <li><a href="necroware.html" class="active">Necroware</a></li>
-      <li><a href="donor-assistance.html">Donor Assistance</a></li>
-      <li><a href="https://discord.gg/WBmspPQenP" target="_blank" rel="noopener">Discord</a></li>
+      <li><a href="necroware.html" class="active" aria-current="page">Necroware</a></li>
+      <li><a href="gaming-technology.html">Engine &amp; renderer</a></li>
+      <li><a href="wasteland-engine-docs.html">Engine docs</a></li>
+      <li><a href="ai.html">AI research</a></li>
       <li><a href="philosophy.html">Philosophy</a></li>
+      <li><a href="donor-assistance.html">Donor assistance</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="page-header container">
   <div class="breadcrumb"><a href="index.html">Home</a> / Games / Necroware</div>
-  <h1>Necroware.</h1>
-  <p>Two hundred years of corporate greed broke reality. Now a father and daughter fight to close the wound — through a world of flooded cities, child soldiers, and the screaming dead who beg for help they'll never get.</p>
+  <h1>Necroware</h1>
+    <p>Two hundred years of corporate greed broke reality. A father and daughter set out to put it back together. This is the design document for their game.</p>
   <span class="status-badge">In Development · Free-to-Play</span>
 </header>
 
 <section class="container">
 
-<div id="toc-sidebar" style="position: fixed; top: 80px; left: 0; width: 200px; height: calc(100vh - 80px); overflow-y: auto; background: rgba(10, 10, 15, 0.95); border-right: 1px solid var(--accent); padding: 20px 15px; z-index: 50; backdrop-filter: blur(10px);">
-  <h3 style="color: var(--accent); font-size: 14px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">Table of Contents</h3>
-  <nav style="display: flex; flex-direction: column; gap: 8px;">
-    <a href="necroware-chronicle.html" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">The Chronicle — Lore &amp; Campaign</a>
-    <a href="#design-overview" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Design Overview</a>
-    <a href="#gameplay-concepts" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Gameplay Concepts</a>
-    <a href="#mechanic-concepts" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Mechanic Concepts</a>
-    <a href="necroware-chronicle.html#gameplay" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Gameplay — The Player Experience</a>
-    <a href="#mission-concepts" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Mission Concepts</a>
-    <a href="#progression" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Progression &amp; Goals</a>
-    <a href="#live-service" class="toc-link" style="color: var(--ink-muted); font-size: 12px; text-decoration: none; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all 0.2s;">Live Service &amp; Monetization</a>
-  </nav>
-</div>
-
-<div style="margin-left: 200px;">
+<div class="document-layout">
+<aside class="document-toc" aria-labelledby="contents-title">
+  <h3 id="contents-title">Table of Contents</h3>
+  <a href="necroware-chronicle.html">The Chronicle — Lore &amp; Campaign</a>
+  <a href="#design-overview">Design Overview</a>
+  <a href="#gameplay-concepts">Gameplay Concepts</a>
+  <a href="#mechanic-concepts">Mechanic Concepts</a>
+  <a href="necroware-chronicle.html#gameplay">Gameplay — The Player Experience</a>
+  <a href="#mission-concepts">Mission Concepts</a>
+  <a href="#progression">Progression &amp; Goals</a>
+  <a href="#live-service">Live Service &amp; Monetization</a>
+</aside>
+<div>
 
   <div class="section" id="design-overview">
     <div class="doc-kicker">Game Design Document · Version 1.1 · Free-to-Play · In Development</div>
@@ -724,8 +709,10 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
         <tr><td>Memory Dive</td><td>The past as a place you can enter</td><td>Enter, observe, interact, exit</td><td>Dive limits, consent, stabilization</td><td>Memory corrupted; clue lost</td><td>Lore and character truth, at a cost</td></tr>
         <tr><td>Warp Passage</td><td>Reality as a hostile terrain</td><td>Move, jump, phase, anchor</td><td>Read distortion, use anchors</td><td>Displacement, damage, fall</td><td>The Warp is a character, not a corridor</td></tr>
         <tr><td>Hellspawn Conversion</td><td>Infection as social horror</td><td>Attack, isolate, burn, revive</td><td>Ranged/area damage, barriers</td><td>Conversion spreads; ally infected</td><td>The dead want in; the living must choose</td></tr>
-        <tr><td>Smasher Hunt</td><td>Being hunted by your own future</td><td>Flee, hide, fight, bait</td><td>Environment, allies, routes</td><td>Caught → mission fail/capture</td><td>Smasher is Hayden, and the hunter is hunted</td></tr>
-        <tr><td>Push-Forward Combat</td><td>Momentum through pressure</td><td>Advance, breach, flank, overwatch, retreat</td><td>Gear, cover, ambush, chokepoints</td><td>Pinned out of options; losing the route</td><td>Doom-like aggression grounded in the Warp</td></tr>
+        <tr><td>Smasher Hunt</td><td>Being hunted by your own future</td><td>Flee, hide, fight, bait</td><td>Environment, allies, routes</td><td>Caught → mission fail/capture</td><td>Smasher is Hayden, and the hunter is hunted</td></tr>
+
+        <tr><td>Push-Forward Combat</td><td>Momentum through pressure</td><td>Advance, breach, flank, overwatch, retreat</td><td>Gear, cover, ambush, chokepoints</td><td>Pinned out of options; losing the route</td><td>Doom-like aggression grounded in the Warp</td></tr>
+
         <tr><td>Skill Tree &amp; Gear Attunement</td><td>Build identity through choices and use</td><td>Spend points, equip, use gear, modify it</td><td>Limited points, reputation gates, attunement costs</td><td>Wasted tree investment; over-invested gear; missing reputation</td><td>The player's build and identity grow with play</td></tr>
         <tr><td>Corporate Hack</td><td>The corporation as a system</td><td>Hack, loop, disable, infiltrate</td><td>Alerts, patrols, counter-hacks</td><td>Alarm, lockdown, bounty</td><td>ArkMind is watching, and it knows you</td></tr>
         <tr><td>Fixer Economy</td><td>Morality as a balance sheet</td><td>Bargain, borrow, betray, repay</td><td>Track debts, allies, alternatives</td><td>Debt collection, mission compromise</td><td>Every favor has a ledger and a price</td></tr>
@@ -956,10 +943,14 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <li>No selling stories, saves, characters, or access to the base campaign.</li>
       <li>Same content cadence and power curve for free and paying players.</li>
       <li>Transparent pricing, a clear refund policy, and plain-language consent for every purchase.</li>
-      <li>Data minimization, privacy by default, and no sale of player data.</li>
-      <li>Every in-app purchase has a free, equivalent gameplay path; if it cannot be earned through play, it does not ship as an IAP.</li>
-      <li>Every purchase shows the exact item, price, platform, contents, and gameplay path before confirmation.</li>
-      <li>No 50/50 odds, gacha, randomized paid rewards, or hidden probabilities.</li>
+      <li>Data minimization, privacy by default, and no sale of player data.</li>
+
+      <li>Every in-app purchase has a free, equivalent gameplay path; if it cannot be earned through play, it does not ship as an IAP.</li>
+
+      <li>Every purchase shows the exact item, price, platform, contents, and gameplay path before confirmation.</li>
+
+      <li>No 50/50 odds, gacha, randomized paid rewards, or hidden probabilities.</li>
+
       <li>No extra strings: no required follow-up purchase, time limit, ad view, data condition, or gameplay restriction.</li>
     </ul>
 
@@ -1015,9 +1006,12 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <li>Use dark patterns, fake scarcity, or pressured timers.</li>
       <li>Put loot boxes or paid randomness behind narrative rewards.</li>
       <li>Make a paid purchase necessary to finish the game.</li>
-      <li>Change the economy or power curve in a way that disadvantages existing players.</li>
-      <li>Use 50/50 odds, gacha, or any randomized paid reward.</li>
-      <li>Hide what a purchase includes, or add conditions after the fact.</li>
+      <li>Change the economy or power curve in a way that disadvantages existing players.</li>
+
+      <li>Use 50/50 odds, gacha, or any randomized paid reward.</li>
+
+      <li>Hide what a purchase includes, or add conditions after the fact.</li>
+
       <li>Require another purchase, an ad view, or a data consent to use a bought item.</li>
     </ul>
 
@@ -1035,14 +1029,15 @@ document.querySelectorAll('[id]').forEach(section => observer.observe(section));
       <a href="necroware-chronicle.html">Enter the Chronicle →</a>
     </div>
 
-</div> <!-- /margin-left wrapper -->
+</div> <!-- document content -->
+</div> <!-- document layout -->
 
 </section>
 
-<footer>
+<footer class="studio-footer">
   <div class="container footer-inner">
-    <span>&copy; 2026 Ashen Wastes Studios. All rights reserved.</span>
-    <span>Unauthorized copying or redistribution prohibited.</span>
+    <span>&copy; 2026 Ashen Wastes Studios. All rights reserved. Unauthorized copying or redistribution prohibited.</span>
+    <a href="https://discord.gg/WBmspPQenP">Join us on Discord</a>
   </div>
 </footer>
 
